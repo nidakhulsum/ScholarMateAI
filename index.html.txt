@@ -1,0 +1,1090 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarMate AI — 132+ Verified Indian Scholarships</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #fcfaff; color: #1f1635; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .hero-grad { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #9333ea 100%); }
+    .lav-card { background: #fff; border: 1px solid #e9d5ff; box-shadow: 0 10px 24px -12px rgba(109, 40, 217, 0.16); }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur border-b border-purple-100 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button onclick="showPage('home')" class="flex items-center gap-2 font-bold text-xl text-purple-800">
+        <span class="w-8 h-8 rounded-lg bg-purple-700 text-white flex items-center justify-center text-sm">SM</span>
+        <span>ScholarMate <span class="text-purple-500">AI</span></span>
+      </button>
+      <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-700">
+        <button onclick="showPage('home')" class="hover:text-purple-700">Home</button>
+        <button onclick="showPage('browse')" class="hover:text-purple-700">Scholarships</button>
+        <button onclick="showPage('eligibility')" class="hover:text-purple-700">Eligibility Checker</button>
+        <button onclick="showPage('assistant')" class="hover:text-purple-700">AI Assistant</button>
+        <button onclick="showPage('compare')" class="hover:text-purple-700">Compare</button>
+        <button onclick="showPage('documents')" class="hover:text-purple-700">Documents</button>
+        <button onclick="showPage('dashboard')" class="hover:text-purple-700">Dashboard</button>
+        <button onclick="showPage('admin')" class="hover:text-purple-700">Admin</button>
+      </div>
+      <div class="md:hidden">
+        <select onchange="showPage(this.value)" class="border border-purple-200 rounded-lg px-2 py-1 text-sm">
+          <option value="home">Home</option>
+          <option value="browse">Scholarships</option>
+          <option value="eligibility">Eligibility</option>
+          <option value="assistant">AI Assistant</option>
+          <option value="compare">Compare</option>
+          <option value="documents">Documents</option>
+          <option value="dashboard">Dashboard</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="page-home" class="tab-section active">
+    <div class="hero-grad text-white py-16 px-4 text-center">
+      <div class="max-w-4xl mx-auto">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-purple-100 text-xs font-semibold mb-4">
+          132 Verified Schemes • English, हिन्दी & ಕನ್ನಡ Support
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Find Verified Indian Scholarships with Confidence</h1>
+        <p class="text-purple-100 max-w-2xl mx-auto mb-8">
+          Explore Central NSP, Karnataka SSP, 18+ State Portals, Universities, and Private CSR Foundations with official portal links.
+        </p>
+        <form onsubmit="event.preventDefault(); heroSearchGo();" class="bg-white rounded-2xl p-2 shadow-xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
+          <input id="hero-search" type="text" placeholder="Try: Karnataka OBC, btech girl, Tata, HDFC, MahaDBT, PMRF..." class="flex-1 px-4 py-3 text-gray-800 rounded-xl focus:outline-none" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-purple-700 text-white font-semibold hover:bg-purple-800">Search Scholarships</button>
+        </form>
+        <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
+          <button onclick="quickKeyword('Karnataka OBC')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">Karnataka OBC</button>
+          <button onclick="quickKeyword('btech girl')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">B.Tech Girl</button>
+          <button onclick="quickKeyword('Private')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">Private CSR</button>
+          <button onclick="quickKeyword('NSP')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">Central NSP</button>
+          <button onclick="quickKeyword('PhD')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">PhD / Research</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold text-purple-950 mb-5">Scholarship Categories</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+        <button onclick="quickFilterType('Central Govt')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-base">Central Govt (NSP)</div>
+          <p class="text-xs text-gray-600 mt-1">MoE, AICTE, DST, UGC, Social Justice & CSIR</p>
+        </button>
+        <button onclick="quickFilterType('Karnataka SSP')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-base">Karnataka SSP</div>
+          <p class="text-xs text-gray-600 mt-1">Post-Matric, Vidyasiri, Raitha Vidya Nidhi & Prize Money</p>
+        </button>
+        <button onclick="quickFilterType('State Govt')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-base">State DBT Portals</div>
+          <p class="text-xs text-gray-600 mt-1">MahaDBT, SVMCM, UP, Kerala, AP, TN & 12+ states</p>
+        </button>
+        <button onclick="quickFilterType('Private')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-base">Private & CSR</div>
+          <p class="text-xs text-gray-600 mt-1">Reliance, Tata, Infosys, HDFC, Kotak, ONGC & more</p>
+        </button>
+        <button onclick="quickFilterType('University')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-base">Universities & Research</div>
+          <p class="text-xs text-gray-600 mt-1">PMRF, IIT/NIT MCM, DU, BHU, VTU & IGNOU</p>
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center mb-5">
+        <h2 class="text-2xl font-bold text-purple-950">Featured Verified Scholarships</h2>
+        <button onclick="showPage('browse')" class="text-sm font-semibold text-purple-700 hover:underline">View All <span id="home-all-cnt"></span> →</button>
+      </div>
+      <div id="featured-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="lav-card rounded-2xl p-7 bg-gradient-to-br from-purple-50 to-white">
+          <span class="text-xs font-bold text-purple-700 uppercase">AI Assistant Preview</span>
+          <h3 class="text-2xl font-bold mt-2 mb-2">Ask in English, हिन्दी, or ಕನ್ನಡ</h3>
+          <p class="text-sm text-gray-600 mb-4">Grounded strictly on our verified database and official portal URLs—never inventing deadlines or rules.</p>
+          <button onclick="showPage('assistant')" class="px-5 py-2.5 rounded-xl bg-purple-700 text-white text-sm font-semibold">Launch AI Assistant</button>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-center">
+          <div class="lav-card rounded-2xl p-6"><div id="stat-count" class="text-3xl font-extrabold text-purple-700">132</div><div class="text-xs text-gray-600 mt-1">Verified Schemes</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">100%</div><div class="text-xs text-gray-600 mt-1">Official Links</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">3</div><div class="text-xs text-gray-600 mt-1">Languages (EN/HI/KN)</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">Zero</div><div class="text-xs text-gray-600 mt-1">Fabricated Dates</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE & FILTERS -->
+  <section id="page-browse" class="tab-section max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-5">Search & Filter Scholarships</h1>
+    <div class="lav-card rounded-2xl p-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm mb-6">
+      <input id="f-q" oninput="resetPageAndRender()" type="text" placeholder="Search anything (e.g. Tata, Karnataka OBC, MBBS)..." class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="f-state" onchange="resetPageAndRender()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All States</option>
+        <option value="All India">All India</option>
+        <option value="Karnataka">Karnataka</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="Kerala">Kerala</option>
+        <option value="Andhra Pradesh">Andhra Pradesh</option>
+        <option value="Telangana">Telangana</option>
+        <option value="West Bengal">West Bengal</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Bihar">Bihar</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Gujarat">Gujarat</option>
+        <option value="Madhya Pradesh">Madhya Pradesh</option>
+        <option value="Odisha">Odisha</option>
+        <option value="Jharkhand">Jharkhand</option>
+        <option value="Haryana">Haryana</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Chhattisgarh">Chhattisgarh</option>
+        <option value="North East Region">North East Region</option>
+        <option value="J&K and Ladakh">J&K and Ladakh</option>
+      </select>
+      <select id="f-level" onchange="resetPageAndRender()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">Education Level</option>
+        <option value="Higher Secondary">Higher Secondary (9-12/PUC)</option>
+        <option value="Diploma">Diploma / ITI</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+        <option value="PhD">PhD / Research</option>
+      </select>
+      <select id="f-category" onchange="resetPageAndRender()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All Categories</option>
+        <option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option>
+        <option value="EWS">EWS</option><option value="Minority">Minority</option>
+        <option value="Girl Child">Girl Child</option><option value="PwD">PwD</option>
+      </select>
+      <select id="f-type" onchange="resetPageAndRender()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All Providers</option>
+        <option value="Central Govt">Central Govt</option>
+        <option value="Karnataka SSP">Karnataka SSP</option>
+        <option value="State Govt">State Govt</option>
+        <option value="Private">Private / CSR</option>
+        <option value="University">University / Research</option>
+      </select>
+      <input id="f-course" oninput="resetPageAndRender()" type="text" placeholder="Course (e.g. Engineering, MBBS, Law)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="f-income" oninput="resetPageAndRender()" type="number" placeholder="Your Family Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="f-marks" oninput="resetPageAndRender()" type="number" placeholder="Your Marks (%)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="f-sort" onchange="resetPageAndRender()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="featured">Sort: Featured</option>
+        <option value="name">Sort: Name (A-Z)</option>
+        <option value="income">Sort: Highest Income Limit</option>
+      </select>
+      <button onclick="resetFilters()" class="border border-purple-200 rounded-xl px-3 py-2 text-purple-700 font-semibold hover:bg-purple-50">Reset Filters</button>
+    </div>
+
+    <div class="flex justify-between items-center mb-4 text-sm">
+      <span id="browse-count" class="text-gray-600"></span>
+      <button onclick="showPage('compare')" class="px-4 py-1.5 rounded-lg bg-purple-100 text-purple-800 font-semibold">Compare Selected (<span id="cmp-count">0</span>)</button>
+    </div>
+    <div id="browse-grid" class="grid md:grid-cols-3 gap-6"></div>
+    <div id="browse-pagination" class="flex justify-center items-center gap-2 mt-8"></div>
+  </section>
+
+  <!-- DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex justify-between items-start">
+        <h2 id="m-title" class="text-2xl font-bold text-purple-950"></h2>
+        <button onclick="closeDetail()" class="text-gray-500 font-bold text-xl">✕</button>
+      </div>
+      <div id="m-body" class="text-sm space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ELIGIBILITY CHECKER -->
+  <section id="page-eligibility" class="tab-section max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-2">AI Eligibility Checker</h1>
+    <p class="text-sm text-gray-600 mb-6">Compares your profile against all 132+ verified database schemes. Does not guarantee selection or award approval.</p>
+    <div class="lav-card rounded-2xl p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm mb-8">
+      <input id="e-name" placeholder="Name (optional)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="e-state" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Kerala</option>
+        <option>Andhra Pradesh</option><option>Telangana</option><option>West Bengal</option><option>Uttar Pradesh</option>
+        <option>Bihar</option><option>Rajasthan</option><option>Gujarat</option><option>Madhya Pradesh</option>
+        <option>Odisha</option><option>Jharkhand</option><option>Haryana</option><option>Punjab</option>
+        <option>Delhi</option><option>Assam</option><option>Chhattisgarh</option><option>Other</option>
+      </select>
+      <select id="e-level" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Undergraduate</option><option>Postgraduate</option><option>Diploma</option><option>Higher Secondary</option><option>PhD</option>
+      </select>
+      <input id="e-course" value="Engineering / Technology" placeholder="Course" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="e-marks" type="number" placeholder="Marks %" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="e-income" type="number" placeholder="Annual Family Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="e-cat" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>OBC</option><option>General</option><option>SC</option><option>ST</option><option>EWS</option><option>Minority</option>
+      </select>
+      <select id="e-gender" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+      </select>
+      <select id="e-pwd" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="no">Disability >=40%: No</option>
+        <option value="yes">Disability >=40%: Yes</option>
+      </select>
+      <button onclick="runEligibility()" class="sm:col-span-2 lg:col-span-3 bg-purple-700 text-white font-semibold rounded-xl py-2.5 hover:bg-purple-800">Check Eligibility</button>
+    </div>
+    <div id="eligibility-results" class="space-y-6"></div>
+  </section>
+
+  <!-- AI ASSISTANT -->
+  <section id="page-assistant" class="tab-section max-w-4xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-purple-950">AI Scholarship Assistant</h1>
+        <p class="text-xs text-gray-600">Grounded strictly on the verified ScholarMate database (optional live Gemini API key supported)</p>
+      </div>
+      <div class="flex gap-2">
+        <select id="ai-lang" class="border border-purple-200 rounded-xl px-3 py-2 text-sm bg-white">
+          <option value="English">English</option>
+          <option value="Hindi">हिन्दी (Hindi)</option>
+          <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+        </select>
+        <input id="gemini-key" type="password" placeholder="Optional Gemini API Key" class="border border-purple-200 rounded-xl px-3 py-2 text-xs w-44" />
+      </div>
+    </div>
+    <div class="lav-card rounded-2xl p-5 flex flex-col h-[500px]">
+      <div id="chat-box" class="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
+        <div class="mr-auto max-w-2xl rounded-2xl bg-purple-50 border border-purple-200 px-4 py-3 text-sm">
+          Ask me about any Central, State, Karnataka SSP, University, or Private CSR scholarship (e.g., Infosys STEM Stars, Kotak Kanya, MahaDBT, ONGC, PMRF) in English, Hindi, or Kannada!
+        </div>
+      </div>
+      <form onsubmit="sendChat(event)" class="flex gap-2">
+        <input id="chat-input" type="text" placeholder="e.g. Tell me private scholarships for engineering girls" class="flex-1 border border-purple-200 rounded-xl px-4 py-2.5 text-sm" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-700 text-white font-semibold text-sm">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="page-compare" class="tab-section max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-4">Scholarship Comparison</h1>
+    <div id="compare-container" class="lav-card rounded-2xl overflow-x-auto p-4 text-sm"></div>
+  </section>
+
+  <!-- DOCUMENTS (FIXED) -->
+  <section id="page-documents" class="tab-section max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-2">AI Document Assistant</h1>
+    <p class="text-sm text-gray-600 mb-6">Check which documents you already have and see exactly what is missing across your target scholarships. Uploaded files are checked locally only and never stored.</p>
+
+    <div class="lav-card rounded-2xl p-6 grid md:grid-cols-2 gap-6 mb-6 text-sm">
+      <div class="space-y-2">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div class="font-bold text-purple-900">1. Select Target Scholarships (<span id="doc-selected-cnt">0</span>)</div>
+          <div class="flex gap-2 text-xs">
+            <button type="button" onclick="docQuickSelect('saved')" class="px-2 py-1 rounded bg-purple-100 text-purple-800 font-semibold">Use Saved</button>
+            <button type="button" onclick="docQuickSelect('clear')" class="px-2 py-1 rounded border border-purple-200 text-gray-600">Clear</button>
+          </div>
+        </div>
+        <input id="doc-scheme-search" oninput="renderDocSchemeList()" type="text" placeholder="Filter scholarships (e.g. Karnataka, HDFC, NSP)..." class="w-full border border-purple-200 rounded-xl px-3 py-1.5 text-xs" />
+        <div id="doc-schemes" class="space-y-1.5 max-h-56 overflow-y-auto border border-purple-100 rounded-xl p-3"></div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex justify-between items-center">
+          <div class="font-bold text-purple-900">2. Tick Documents You Already Have</div>
+          <button type="button" onclick="docToggleAllOwned()" class="text-xs text-purple-700 underline">Toggle All</button>
+        </div>
+        <div id="doc-owned" class="grid sm:grid-cols-2 gap-2"></div>
+        <div class="pt-2 border-t border-purple-100">
+          <label class="font-bold text-purple-900 block mb-1">3. Ephemeral File Check (Local Only, Not Saved)</label>
+          <input type="file" onchange="ephemeralFileCheck(this)" class="text-xs" />
+          <div id="ephemeral-msg" class="text-xs text-emerald-700 mt-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="doc-results" class="grid md:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- STUDENT DASHBOARD -->
+  <section id="page-dashboard" class="tab-section max-w-7xl mx-auto px-4 py-10 space-y-6">
+    <h1 class="text-3xl font-bold text-purple-950">Student Dashboard</h1>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lav-card rounded-2xl p-6 space-y-3 text-sm">
+        <h2 class="font-bold text-lg text-purple-950">Profile & Recommendations</h2>
+        <input id="p-name" placeholder="Student Name" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-state" value="Karnataka" placeholder="State" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-level" value="Undergraduate" placeholder="Education Level" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-course" value="Engineering / Technology" placeholder="Course" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="p-marks" type="number" value="84" placeholder="Marks %" class="border border-purple-200 rounded-xl px-3 py-2" />
+          <input id="p-income" type="number" value="240000" placeholder="Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+        </div>
+        <input id="p-cat" value="OBC" placeholder="Category" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <button onclick="saveStudentProfile()" class="w-full py-2.5 rounded-xl bg-purple-700 text-white font-semibold">Save & Refresh Recommendations</button>
+      </div>
+      <div class="lg:col-span-2 lav-card rounded-2xl p-6">
+        <h2 class="font-bold text-lg text-purple-950 mb-4">Personalized Recommendations</h2>
+        <div id="dash-recs" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Saved Scholarships</h3><div id="dash-saved" class="text-sm space-y-2"></div></div>
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Application Tracker</h3><div id="dash-tracked" class="text-sm space-y-2"></div></div>
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Recently Viewed</h3><div id="dash-recent" class="text-sm space-y-2"></div></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="page-admin" class="tab-section max-w-7xl mx-auto px-4 py-10 space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <h1 class="text-3xl font-bold text-purple-950">Admin Verification Dashboard</h1>
+      <button onclick="exportCSV()" class="px-4 py-2 rounded-xl border border-purple-300 text-purple-800 font-semibold text-sm">Export Verified CSV</button>
+    </div>
+    <div class="lav-card rounded-2xl p-6 grid sm:grid-cols-3 gap-3 text-sm">
+      <input id="a-name" placeholder="Scholarship Name" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-provider" placeholder="Provider" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-state" placeholder="State (e.g. All India, Karnataka)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-url" placeholder="Official Source URL (https://...)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-amount" placeholder="Benefits / Amount" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <button onclick="adminAdd()" class="bg-purple-700 text-white font-semibold rounded-xl py-2">+ Add Verified Scheme</button>
+    </div>
+    <div class="lav-card rounded-2xl overflow-x-auto">
+      <table class="w-full text-xs text-left">
+        <thead class="bg-purple-50 text-purple-900"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Status</th><th class="p-3">Verified</th><th class="p-3">Actions</th></tr></thead>
+        <tbody id="admin-table" class="divide-y divide-purple-100"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="bg-purple-950 text-purple-200 mt-auto py-8 px-4 text-xs text-center">
+    ScholarMate AI • 132+ Verified Indian Scholarships • Always confirm active dates and apply only on official portals.
+  </footer>
+
+<script>
+const TODAY = new Date().toISOString().slice(0, 10);
+const PER_PAGE = 15;
+let currentPage = 1;
+
+const SYNONYMS = {
+  btech: "engineering", "b.tech": "engineering", be: "engineering", cs: "engineering",
+  bsc: "sciences", "b.sc": "sciences", msc: "sciences", "m.sc": "sciences",
+  mbbs: "medical", neet: "medical", ug: "undergraduate", degree: "undergraduate",
+  pg: "postgraduate", mtech: "postgraduate", mba: "management",
+  puc: "higher secondary", "12th": "higher secondary", "10+2": "higher secondary",
+  pwd: "specially abled", disability: "specially abled", disabled: "specially abled",
+  women: "girl", female: "girl", girls: "girl",
+  nsp: "scholarships.gov.in", ssp: "karnataka ssp", research: "phd"
+};
+
+const RAW_SCHEMES = [
+  // === CENTRAL GOVERNMENT (35) ===
+  ["NSP-CSSS-001","Central Sector Scheme of Scholarships (PM-USP CSSS)","Ministry of Education, Govt of India","Central Govt","All India","Undergraduate, Postgraduate","All Regular Degree Courses","All",450000,80,"All",false,"Rs. 12,000/yr (UG) & Rs. 20,000/yr (PG)","Aadhaar / NSP OTR, Class 12 Marksheet, Income Certificate, Bank Passbook, Bonafide Certificate","Above 80th percentile in Class 12; regular degree; family income within ceiling.","https://scholarships.gov.in/","https://www.education.gov.in/scholarships-education-loan-0",true],
+  ["AICTE-PMSSS-002","PM-USP Special Scholarship Scheme for J&K and Ladakh (PMSSS)","AICTE / Ministry of Education","Central Govt","J&K and Ladakh","Undergraduate","Engineering, General, Medical","All",800000,null,"All",false,"Academic fee & maintenance allowance per AICTE norms","J&K/Ladakh Domicile, Class 12 Marksheet, Income Certificate, Aadhaar, Bank Passbook","Domicile of J&K or Ladakh; passed Class 12; admitted outside J&K/Ladakh via AICTE counseling.","https://www.aicte-india.org/","https://www.aicte-india.org/",false],
+  ["AICTE-PRAGATI-003","AICTE Pragati Scholarship for Girl Students","AICTE","Central Govt","All India","Diploma, Undergraduate","Engineering / Technology, Technical Diploma","Girl Child",800000,null,"Female",false,"Rs. 50,000 per annum per AICTE guidelines","Aadhaar, 10th/12th Marksheet, Admission Letter, Income Certificate, Bank Passbook","Girl students in 1st/2nd yr lateral entry of AICTE-approved Degree/Diploma; max 2 girls per family.","https://scholarships.gov.in/","https://www.aicte-india.org/schemes/students-development-schemes/Pragati",true],
+  ["AICTE-SAKSHAM-004","AICTE Saksham Scholarship for Specially Abled Students","AICTE","Central Govt","All India","Diploma, Undergraduate","Engineering / Technology, Technical Diploma","PwD",800000,null,"All",true,"Rs. 50,000 per annum per AICTE guidelines","UDID / Disability Certificate (>=40%), Income Certificate, Admission Letter, Marksheet, Bank Passbook","Benchmark disability >=40%; admitted to AICTE-approved Degree/Diploma course.","https://scholarships.gov.in/","https://www.aicte-india.org/schemes/students-development-schemes/Saksham",false],
+  ["AICTE-SWANATH-005","AICTE Swanath Scholarship Scheme","AICTE","Central Govt","All India","Diploma, Undergraduate","Engineering / Technology, Technical Diploma","All",800000,null,"All",false,"Rs. 50,000 per annum per AICTE guidelines","Aadhaar, Parent Death / Martyr Certificate, Bonafide Certificate, Income Certificate, Marksheet","Orphans, COVID-affected or armed forces martyr wards in AICTE-approved courses.","https://scholarships.gov.in/","https://www.aicte-india.org/schemes/students-development-schemes/Swanath-Scholarship-Scheme",false],
+  ["AICTE-PG-006","AICTE PG (GATE / GPAT) Scholarship","AICTE","Central Govt","All India","Postgraduate","M.Tech, M.E., M.Pharm, M.Arch","All",null,null,"All",false,"Rs. 12,400 per month per AICTE norms","GATE/GPAT Scorecard, Aadhaar, Admission Proof, Bank Passbook","Valid GATE/GPAT score; admitted to AICTE-approved full-time PG course.","https://pgscholarship.aicte-india.org/","https://www.aicte-india.org/",false],
+  ["DST-INSPIRE-007","INSPIRE Scholarship for Higher Education (SHE)","Dept of Science & Technology (DST)","Central Govt","All India","Undergraduate, Postgraduate","Basic & Natural Sciences","All",null,90,"All",false,"Rs. 80,000 per annum per DST norms","Class 12 Marksheet, Endorsement Certificate, Rank Proof, Bank Passbook","Top 1% in Class 12 boards or top national rankers pursuing B.Sc./B.S./Int. M.Sc. in Natural Sciences.","https://online-inspire.gov.in/","https://online-inspire.gov.in/",true],
+  ["DST-INSPIRE-PHD-008","DST INSPIRE Fellowship (PhD)","Dept of Science & Technology (DST)","Central Govt","All India","PhD","Basic & Applied Sciences, Engineering, Medicine","All",null,70,"All",false,"JRF/SRF monthly fellowship + contingency per DST norms","INSPIRE Scholar / University Rank Certificate, PG Marksheet, PhD Admission Proof, Bank Passbook","INSPIRE Scholar (>=70%) or 1st rank holder in PG Science/Engineering pursuing PhD.","https://online-inspire.gov.in/","https://online-inspire.gov.in/",false],
+  ["UGC-ISHAN-009","Ishan Uday Special Scholarship for North Eastern Region","University Grants Commission (UGC)","Central Govt","North East Region","Undergraduate","All Regular Degree Courses","All",450000,null,"All",false,"Monthly scholarship per UGC guidelines","Domicile Certificate, Class 12 Marksheet, Income Certificate, Bonafide Certificate, Aadhaar","NER domicile; passed Class 12; regular UG general/technical/professional student.","https://scholarships.gov.in/","https://www.ugc.gov.in/",false],
+  ["UGC-SGC-010","UGC PG Indira Gandhi Scholarship for Single Girl Child","University Grants Commission (UGC)","Central Govt","All India","Postgraduate","All Regular PG Courses","Girl Child",null,null,"Female",false,"Annual PG stipend per UGC guidelines","Single Girl Child Affidavit, PG Admission Proof, Graduation Marksheet, Aadhaar, Bank Passbook","Only girl child in family admitted to full-time regular PG degree.","https://scholarships.gov.in/","https://www.ugc.gov.in/",false],
+  ["UGC-RANK-011","UGC PG Scholarship for University Rank Holders","University Grants Commission (UGC)","Central Govt","All India","Postgraduate","All Regular PG Courses","All",null,null,"All",false,"Monthly stipend for 2 years per UGC norms","University 1st/2nd Rank Certificate, Graduation Marksheet, PG Admission Proof, Aadhaar, Bank Passbook","1st or 2nd rank holder at UG level admitted to regular PG program.","https://scholarships.gov.in/","https://www.ugc.gov.in/",false],
+  ["UGC-SCST-PG-012","UGC PG Scholarship for Professional Courses (SC/ST)","University Grants Commission (UGC)","Central Govt","All India","Postgraduate","Professional PG Courses (M.Tech, MBA, LLM, M.Pharm)","SC, ST",null,null,"All",false,"Monthly stipend per UGC guidelines","Caste Certificate, PG Admission Proof, Graduation Marksheet, Aadhaar, Bank Passbook","SC/ST students pursuing full-time professional PG degrees.","https://scholarships.gov.in/","https://www.ugc.gov.in/",false],
+  ["UGC-SJSGC-013","Savitribai Jyotirao Phule Fellowship for Single Girl Child (SJSGC)","University Grants Commission (UGC)","Central Govt","All India","PhD","All Disciplines","Girl Child",null,null,"Female",false,"JRF/SRF monthly fellowship + contingency per UGC norms","Single Girl Child Affidavit, PhD Registration Proof, PG Marksheet, Bank Passbook","Single girl child pursuing full-time PhD in recognized Indian university.","https://www.ugc.gov.in/","https://www.ugc.gov.in/",false],
+  ["MOSJE-NFSC-014","National Fellowship for Scheduled Caste Students (NFSC)","Ministry of Social Justice & Empowerment","Central Govt","All India","PhD","Sciences, Humanities, Social Sciences, Engineering","SC",null,null,"All",false,"UGC-level JRF/SRF fellowship + HRA/contingency","SC Caste Certificate, UGC-NET/CSIR-NET Score, PhD Admission Proof, Bank Passbook","SC candidates qualifying UGC-NET/CSIR-NET pursuing M.Phil/PhD.","https://socialjustice.gov.in/","https://socialjustice.gov.in/",false],
+  ["MOE-NMMSS-015","National Means-cum-Merit Scholarship Scheme (NMMSS)","Ministry of Education, Govt of India","Central Govt","All India","Higher Secondary","School Education (Class 9 to 12)","All",350000,55,"All",false,"Rs. 12,000 per annum (Class 9 to 12)","NMMSS Selection Proof, School Bonafide, Income Certificate, Marksheet, Aadhaar","Cleared State NMMSS test in Class 8; studying in Govt/aided school Class 9–12.","https://scholarships.gov.in/","https://www.education.gov.in/nmmss",false],
+  ["MOSJE-TOPSC-016","Top Class Education Scheme for SC Students","Ministry of Social Justice & Empowerment","Central Govt","All India","Undergraduate, Postgraduate","Engineering, Medical, Management, Law, Notified Courses","SC",800000,null,"All",false,"Full tuition fee + living, books & computer allowance","Caste Certificate, Income Certificate, Admission Letter, Fee Receipt, Aadhaar, Bank Passbook","SC students admitted to notified premier institutions (IIT/IIM/NIT/AIIMS/NLU etc.).","https://scholarships.gov.in/","https://socialjustice.gov.in/",false],
+  ["MOSJE-PMSC-017","Post-Matric Scholarship for SC Students (Centrally Sponsored)","Ministry of Social Justice & Empowerment","Central Govt","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC",250000,null,"All",false,"Tuition fee + academic allowance via State DBT/NSP","Caste Certificate, Income Certificate, Domicile Certificate, Fee Receipt, Marksheet, Bank Passbook","SC students pursuing post-matric education within parental income limit.","https://socialjustice.gov.in/","https://socialjustice.gov.in/",false],
+  ["MOSJE-NOS-018","National Overseas Scholarship (SC / DNT / Landless Agricultural Labourers)","Ministry of Social Justice & Empowerment","Central Govt","All India","Postgraduate, PhD","Master's & PhD Abroad (Recognized Foreign Universities)","SC",800000,60,"All",false,"Tuition fee, maintenance allowance, visa & airfare per MoSJE norms","Caste Certificate, Income Certificate, Foreign University Offer Letter, Marksheet, Passport","Selected categories (<35 yrs, >=60% marks) admitted to top-500 QS ranked foreign universities.","https://nosmsje.gov.in/","https://nosmsje.gov.in/",false],
+  ["MOTA-TOPST-019","National Fellowship & Scholarship for Higher Education of ST Students","Ministry of Tribal Affairs","Central Govt","All India","Undergraduate, Postgraduate, PhD","Notified Degree & Research Programs","ST",600000,null,"All",false,"Tuition fee, books, laptop & monthly stipend per MoTA norms","ST Caste Certificate, Income Certificate, Admission Proof, Marksheet, Bank Passbook","ST students admitted to notified premier institutes or pursuing M.Phil/PhD.","https://scholarships.gov.in/","https://tribal.nic.in/",false],
+  ["MOTA-NOS-020","National Overseas Scholarship for ST Students","Ministry of Tribal Affairs","Central Govt","All India","Postgraduate, PhD","Master's, PhD & Post-Doc Abroad","ST",600000,55,"All",false,"Full tuition, living stipend, visa & airfare per MoTA norms","ST Caste Certificate, Income Certificate, Foreign Offer Letter, Marksheet, Passport","ST candidates pursuing Master's/PhD/Post-Doc abroad in notified fields.","https://overseas.tribal.gov.in/","https://tribal.nic.in/",false],
+  ["MOSJE-YASASVI-S-021","PM-YASASVI Top Class Education in Schools (OBC/EBC/DNT)","Ministry of Social Justice & Empowerment","Central Govt","All India","Higher Secondary","School Education (Class 9 to 12)","OBC, EWS",250000,null,"All",false,"Tuition/hostel fee assistance per MoSJE guidelines","Caste/Category Certificate, Income Certificate, Marksheet, Aadhaar, Bonafide Certificate","OBC/EBC/DNT students studying Class 9–12 in notified top-class schools.","https://scholarships.gov.in/","https://socialjustice.gov.in/",false],
+  ["MOSJE-YASASVI-C-022","PM-YASASVI Top Class Education in Colleges (OBC/EBC/DNT)","Ministry of Social Justice & Empowerment","Central Govt","All India","Undergraduate, Postgraduate","Notified Premier Colleges (IIT/IIM/NIT/Medical/Law)","OBC, EWS",250000,null,"All",false,"Full tuition + living, books & computer allowance per MoSJE norms","Caste/Category Certificate, Income Certificate, Admission Letter, Fee Receipt, Aadhaar, Bank Passbook","OBC/EBC/DNT students admitted to notified top institutions.","https://scholarships.gov.in/","https://socialjustice.gov.in/",false],
+  ["DEPWD-PM-023","Pre-Matric & Post-Matric Scholarship for Students with Disabilities","Dept of Empowerment of Persons with Disabilities","Central Govt","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","PwD",250000,null,"All",true,"Maintenance, disability & book allowances + fee support","UDID / Disability Certificate (>=40%), Income Certificate, Bonafide Certificate, Marksheet, Bank Passbook","Students with >=40% benchmark disability pursuing Class 9 to PG.","https://scholarships.gov.in/","https://depwd.gov.in/",false],
+  ["DEPWD-TOP-024","Top Class Education for Students with Disabilities","Dept of Empowerment of Persons with Disabilities","Central Govt","All India","Postgraduate, Undergraduate","Notified Premier Institutions","PwD",800000,null,"All",true,"Tuition fee, living expenses, books & assistive tech support","UDID / Disability Certificate (>=40%), Income Certificate, Admission Proof, Fee Receipt, Bank Passbook","Students with >=40% disability admitted to notified top colleges.","https://scholarships.gov.in/","https://depwd.gov.in/",false],
+  ["DEPWD-NFPWD-025","National Fellowship for Persons with Disabilities (NFPwD)","Dept of Empowerment of Persons with Disabilities","Central Govt","All India","PhD","All Disciplines","PwD",null,null,"All",true,"UGC-rate JRF/SRF monthly fellowship + escort/reader allowance","UDID / Disability Certificate (>=40%), PhD Registration Proof, PG Marksheet, Bank Passbook","Differently-abled students pursuing full-time M.Phil/PhD.","https://depwd.gov.in/","https://depwd.gov.in/",false],
+  ["MHA-PMSS-026","PM Scholarship Scheme for CAPF & Assam Rifles Wards","Ministry of Home Affairs (WARB)","Central Govt","All India","Undergraduate, Postgraduate","Engineering, Medical, Dental, Nursing, Management, Professional","All",null,60,"All",false,"Rs. 3,000/month (Girls) & Rs. 2,500/month (Boys) per MHA norms","CAPF/AR Service/Ex-Service Certificate, Class 12/Grad Marksheet (>=60%), Bonafide Certificate, Bank Passbook","Wards/widows of CAPF & Assam Rifles personnel pursuing 1st professional degree.","https://scholarships.gov.in/","https://scholarships.gov.in/",false],
+  ["MOR-PMSS-027","PM Scholarship Scheme for Ministry of Railways (RPF/RPSF)","Ministry of Railways","Central Govt","All India","Undergraduate, Postgraduate","Engineering, Medical, MBA, MCA, Professional Degrees","All",null,60,"All",false,"Rs. 3,000/month (Girls) & Rs. 2,500/month (Boys)","RPF/RPSF Service Certificate, Qualifying Marksheet (>=60%), Bonafide Certificate, Bank Passbook","Wards/widows of RPF/RPSF personnel pursuing professional degrees.","https://scholarships.gov.in/","https://scholarships.gov.in/",false],
+  ["MOD-PMSS-028","PM Scholarship Scheme for Ex-Servicemen & Coast Guard Wards (KSB)","Kendriya Sainik Board, Ministry of Defence","Central Govt","All India","Undergraduate, Postgraduate","Engineering, Medical, Management, Law, Pharmacy, Professional","All",null,60,"All",false,"Rs. 3,000/month (Girls) & Rs. 2,500/month (Boys)","Ex-Serviceman Discharge Book / Certificate, Marksheet (>=60%), Bonafide Certificate, Aadhaar, Bank Passbook","Wards/widows of ESM/Coast Guard personnel in 1st professional degree.","https://ksb.gov.in/","https://ksb.gov.in/",false],
+  ["MOL-LABOUR-029","Financial Assistance for Children of Beedi / Cine / IOMC Workers","Ministry of Labour & Employment","Central Govt","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All",null,null,"All",false,"Annual scholarship slab by class/course per Ministry schedule","Worker ID Card, Income Certificate, Bonafide Certificate, Marksheet, Bank Passbook","Children of registered Beedi/Cine/IOMC mine workers.","https://scholarships.gov.in/","https://labour.gov.in/",false],
+  ["CSIR-JRF-030","CSIR-UGC NET Junior Research Fellowship (JRF)","Council of Scientific & Industrial Research","Central Govt","All India","PhD","Chemical, Earth, Life, Mathematical & Physical Sciences","All",null,55,"All",false,"Rs. 37,000–42,000/month fellowship + HRA/contingency per CSIR norms","CSIR-NET JRF Award Letter, PG Marksheet, PhD Registration Proof, Bank Passbook","Qualified CSIR-UGC NET JRF exam and registered for PhD.","https://csirhrdg.res.in/","https://csirhrdg.res.in/",false],
+  ["ICMR-JRF-031","ICMR Junior Research Fellowship (Biomedical Sciences)","Indian Council of Medical Research","Central Govt","All India","PhD","Biomedical & Social Sciences","All",null,55,"All",false,"Monthly JRF/SRF fellowship + contingency per ICMR norms","ICMR-JRF Rank Letter, PG Marksheet, PhD Admission Proof, Bank Passbook","Qualified ICMR-JRF national test and pursuing PhD.","https://www.icmr.gov.in/","https://www.icmr.gov.in/",false],
+  ["DBT-BET-032","DBT Biotechnology Eligibility Test (DBT-JRF)","Dept of Biotechnology, Govt of India","Central Govt","All India","PhD","Biotechnology & Life Sciences","All",null,60,"All",false,"Monthly JRF/SRF fellowship + contingency per DBT norms","DBT-BET Award Letter, PG Marksheet, PhD Admission Proof, Bank Passbook","Qualified DBT-BET exam and registered for PhD in Biotechnology.","https://dbtindia.gov.in/","https://dbtindia.gov.in/",false],
+  ["ICAR-NTS-033","ICAR National Talent Scholarship (UG / PG Agriculture)","Indian Council of Agricultural Research","Central Govt","All India","Undergraduate, Postgraduate","Agriculture, Veterinary, Fisheries, Dairy & Allied Sciences","All",null,null,"All",false,"Monthly stipend per ICAR guidelines (verify UG/PG rate)","ICAR AIEEA Scorecard, Admission Letter, Domicile Proof, Bank Passbook","Admitted through ICAR entrance to agricultural university outside home state.","https://icar.org.in/","https://icar.org.in/",false],
+  ["CCRT-CULT-034","CCRT Cultural Talent Search Scholarship Scheme","Centre for Cultural Resources and Training (Ministry of Culture)","Central Govt","All India","Higher Secondary","Classical Music, Dance, Theatre, Visual Arts, Traditional Crafts","All",null,null,"All",false,"Annual cultural training & tuition support per CCRT norms","Age Proof (10-14 yrs), Guru/Institution Recommendation, Art Portfolio/Audition","Talented children aged 10–14 training in traditional Indian art forms.","https://ccrtindia.gov.in/","https://ccrtindia.gov.in/",false],
+  ["MOMA-NSP-035","Central Minority Scholarship Schemes (verify current MoMA portal status)","Ministry of Minority Affairs","Central Govt","All India","Undergraduate, Postgraduate","Technical, Professional & General Courses","Minority",250000,50,"All",false,"Verify current active schemes/rates on minorityaffairs.gov.in","Minority Community Certificate, Income Certificate, Marksheet, Aadhaar, Bank Passbook","Notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi); verify active status.","https://scholarships.gov.in/","https://www.minorityaffairs.gov.in/",false],
+
+  // === KARNATAKA SSP & STATE SCHEMES (14) ===
+  ["KA-SSP-SC-036","Karnataka SSP Post-Matric Scholarship — Social Welfare Dept (SC)","Social Welfare Dept, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate, PhD","All Recognized Courses","SC",250000,null,"All",false,"Full tuition fee reimbursement & maintenance per SWD norms","SSP ID, Aadhaar, RD Caste & Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Karnataka domicile SC student enrolled in recognized post-matric course.","https://ssp.postmatric.karnataka.gov.in/","https://swd.karnataka.gov.in/",true],
+  ["KA-SSP-ST-037","Karnataka SSP Post-Matric Scholarship — Tribal Welfare Dept (ST)","Tribal Welfare Dept, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate, PhD","All Recognized Courses","ST",250000,null,"All",false,"Fee reimbursement & maintenance allowance per ST Welfare norms","SSP ID, Aadhaar, RD Caste & Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Karnataka domicile ST student enrolled in recognized post-matric course.","https://ssp.postmatric.karnataka.gov.in/","https://twd.karnataka.gov.in/",false],
+  ["KA-SSP-OBC-038","Karnataka SSP Post-Matric Scholarship — Backward Classes Welfare Dept (OBC)","Backward Classes Welfare Dept, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate, PhD","All Recognized Courses","OBC",250000,50,"All",false,"Fee concession & maintenance allowance per BCWD norms","SSP ID, Aadhaar, RD Caste & Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Karnataka domicile OBC (Cat-1, 2A, 2B, 3A, 3B) post-matric student.","https://ssp.postmatric.karnataka.gov.in/","https://bcwd.karnataka.gov.in/",true],
+  ["KA-SSP-MIN-039","Karnataka SSP Post-Matric Scholarship — Minority Welfare Dept","Minority Welfare Dept, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate, PhD","All Recognized Courses","Minority",250000,50,"All",false,"Fee reimbursement & maintenance per Minority Dept norms","SSP ID, Aadhaar, RD Income & Minority Certificate, Fee Receipt, Marksheet, Bank Passbook","Karnataka domicile minority student enrolled in recognized post-matric course.","https://ssp.postmatric.karnataka.gov.in/","https://dom.karnataka.gov.in/",false],
+  ["KA-VIDYASIRI-040","Karnataka Vidyasiri Food & Accommodation Assistance (BCWD)","Backward Classes Welfare Dept, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","OBC",250000,50,"All",false,"Monthly food & accommodation stipend per BCWD order","SSP ID, RD Caste & Income Certificate, Non-Hostel Proof, Marksheet, Bank Passbook","Karnataka OBC non-hosteller students meeting distance & income norms.","https://ssp.postmatric.karnataka.gov.in/","https://bcwd.karnataka.gov.in/",true],
+  ["KA-SSP-BRAHMIN-041","Karnataka SSP Fee Reimbursement — Brahmin Development Board (KSBDB)","Karnataka State Brahmin Development Board","Karnataka SSP","Karnataka","Undergraduate, Postgraduate","Engineering, Medical, Professional & Degree Courses","EWS, General",800000,null,"All",false,"Fee assistance per KSBDB guidelines","SSP ID, Aadhaar, RD EWS/Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Karnataka domicile Brahmin student meeting EWS/income norms.","https://ssp.postmatric.karnataka.gov.in/","https://ksbdb.karnataka.gov.in/",false],
+  ["KA-SSP-ARYA-042","Karnataka SSP Arya Vysya Student Scholarship (KAVDC)","Karnataka Arya Vysya Community Development Corp","Karnataka SSP","Karnataka","Undergraduate, Postgraduate, Diploma","Professional & Degree Courses","EWS, General",600000,null,"All",false,"Education loan/fee support per KAVDC scheme norms","SSP ID, Aadhaar, RD Income/Caste Certificate, Admission Proof, Bank Passbook","Karnataka domicile Arya Vysya students meeting KAVDC norms.","https://ssp.postmatric.karnataka.gov.in/","https://kavdc.karnataka.gov.in/",false],
+  ["KA-RAITHA-043","Karnataka Raitha Vidya Nidhi (Children of Farmers)","Dept of Agriculture, Govt of Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All",null,null,"All",false,"Annual scholarship slab by gender & course (verify current cycle on SSP)","SSP ID, Parent Farmer FRUITS ID, Aadhaar, Admission Proof, Bank Passbook","Children of Karnataka farmers holding valid FRUITS Farmer ID.","https://ssp.postmatric.karnataka.gov.in/","https://ssp.karnataka.gov.in/",false],
+  ["KA-SSP-PRE-044","Karnataka SSP Pre-Matric Scholarships (Class 1 to 10)","Social / Tribal / BC / Minority Welfare, Karnataka","Karnataka SSP","Karnataka","Higher Secondary","School Education (Class 1 to 10)","SC, ST, OBC, Minority",250000,null,"All",false,"Annual pre-matric stipend per Karnataka dept norms","SATS ID, Aadhaar, RD Caste & Income Certificate, Bank Passbook","Karnataka school students belonging to eligible SC/ST/OBC/Minority categories.","https://ssp.karnataka.gov.in/","https://ssp.karnataka.gov.in/",false],
+  ["KA-PRIZE-045","Karnataka SC/ST Prize Money Scholarship (First Attempt >=60%)","Social Welfare & Tribal Welfare Dept, Karnataka","Karnataka SSP","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST",null,60,"All",false,"One-time merit prize slab (SSLC/PUC to PG/Professional)","RD Caste Certificate, Marksheet (>=60% First Attempt), Aadhaar, Bank Passbook","Karnataka SC/ST student passing board/degree exam in first attempt with >=60%.","https://swd.karnataka.gov.in/","https://swd.karnataka.gov.in/",false],
+  ["KA-KLWB-046","Karnataka Labour Welfare Board (KLWB) Educational Assistance","Karnataka Labour Welfare Board","State Govt","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All",null,50,"All",false,"Annual scholarship slab from High School to PG (verify on KLWB)","Employer Certificate, Labour Fund Contribution Proof, Marksheet, Aadhaar, Bank Passbook","Children of organized sector employees contributing to KLWB.","https://klwbapps.karnataka.gov.in/","https://labour.karnataka.gov.in/",false],
+  ["KA-KBOCWWB-047","Karnataka Building & Construction Workers Welfare Board Educational Aid","KBOCWWB, Govt of Karnataka","State Govt","Karnataka","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All",null,null,"All",false,"Annual educational assistance from school to professional degree","Registered Construction Worker Labour Card, Bonafide Certificate, Marksheet, Aadhaar, Bank Passbook","Children of registered construction workers in Karnataka.","https://karbwwb.karnataka.gov.in/","https://labour.karnataka.gov.in/",false],
+  ["KA-KMDC-ARIVU-048","KMDC Arivu Education Loan & Subsidy Scheme","Karnataka Minorities Development Corp","State Govt","Karnataka","Undergraduate, Postgraduate","Engineering, Medical, Dental, MBA, Law, Nursing","Minority",800000,null,"All",false,"Subsidized education loan support for professional courses","Minority Certificate, Income Certificate, CET/NEET Allotment, Fee Receipt, Aadhaar, Bank Passbook","Karnataka minority students admitted via CET/NEET to professional degrees.","https://kmdc.karnataka.gov.in/","https://kmdc.karnataka.gov.in/",false],
+  ["KA-PRABUDDHA-049","Karnataka Prabuddha Overseas Scholarship (SC/ST)","Social Welfare & Tribal Welfare Dept, Karnataka","State Govt","Karnataka","Postgraduate, PhD","Master's & PhD Abroad","SC, ST",1500000,60,"All",false,"Foreign university tuition, living & travel support per SWD norms","RD Caste & Income Certificate, Foreign University Offer Letter, Passport, Marksheet","Karnataka domicile SC/ST students admitted to top-ranked foreign universities.","https://swd.karnataka.gov.in/","https://swd.karnataka.gov.in/",false],
+
+  // === OTHER STATE GOVERNMENTS (37) ===
+  ["MH-EBC-050","MahaDBT Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh (EBC)","Directorate of Higher/Technical Ed, Maharashtra","State Govt","Maharashtra","Diploma, Undergraduate, Postgraduate","Engineering, Medical, Degree, Diploma","EWS, General",800000,null,"All",false,"50%–100% tuition & exam fee reimbursement per Maharashtra GR","Domicile Certificate, Income Certificate, CAP Allotment Letter, Fee Receipt, Aadhaar, Bank Passbook","Maharashtra domicile EBC/Open category students admitted via CAP.","https://mahadbt.maharashtra.gov.in/","https://mahadbt.maharashtra.gov.in/",false],
+  ["MH-SC-051","MahaDBT Government of India Post-Matric Scholarship (SC)","Social Justice & Special Assistance Dept, Maharashtra","State Govt","Maharashtra","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC",250000,null,"All",false,"Tuition fee reimbursement + monthly maintenance allowance","Caste Certificate, Income Certificate, Domicile Certificate, Fee Receipt, Marksheet, Bank Passbook","Maharashtra domicile SC/Navbouddha students.","https://mahadbt.maharashtra.gov.in/","https://mahadbt.maharashtra.gov.in/",false],
+  ["MH-OBC-052","MahaDBT Post-Matric Scholarship to OBC / VJNT / SBC Students","OBC Bahujan Kalyan Dept, Maharashtra","State Govt","Maharashtra","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","OBC",150000,null,"All",false,"Tuition fee & maintenance allowance per MahaDBT norms","Caste & Validity Certificate, Income Certificate, Non-Creamy Layer, Domicile, Fee Receipt, Bank Passbook","Maharashtra domicile OBC/VJNT/SBC students meeting income/NCL norms.","https://mahadbt.maharashtra.gov.in/","https://mahadbt.maharashtra.gov.in/",false],
+  ["MH-ST-053","MahaDBT Post-Matric Scholarship Scheme for ST Students","Tribal Development Dept, Maharashtra","State Govt","Maharashtra","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","ST",250000,null,"All",false,"Tuition fee reimbursement & maintenance allowance","ST Caste & Validity Certificate, Income Certificate, Domicile, Fee Receipt, Bank Passbook","Maharashtra domicile ST students in post-matric courses.","https://mahadbt.maharashtra.gov.in/","https://mahadbt.maharashtra.gov.in/",false],
+  ["MH-HOSTEL-054","MahaDBT Dr. Panjabrao Deshmukh Vasatigruh Nirvah Bhatta","Directorate of Technical/Higher Ed, Maharashtra","State Govt","Maharashtra","Diploma, Undergraduate, Postgraduate","Engineering, Medical, Degree, Diploma","EWS, General",800000,null,"All",false,"Annual hostel/living maintenance allowance for registered labourers/marginal farmers' wards","Domicile, Income Certificate, Non-Hostel/Rent Proof, Parent Marginal Farmer/Labour Proof, Bank Passbook","Maharashtra students living away from home in rented/private hostels.","https://mahadbt.maharashtra.gov.in/","https://mahadbt.maharashtra.gov.in/",false],
+  ["WB-SVMCM-055","Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)","Higher Education Dept, Govt of West Bengal","State Govt","West Bengal","Higher Secondary, Diploma, Undergraduate, Postgraduate","General, Engineering, Medical, PG Courses","All",250000,60,"All",false,"Monthly scholarship per course category (verify rates on svmcm.wbhed.gov.in)","Domicile Proof, Income Certificate, Admission Receipt, Marksheet (>=60%), Bank Passbook","West Bengal domicile students meeting cutoff % and income ceiling.","https://svmcm.wbhed.gov.in/","https://svmcm.wbhed.gov.in/",false],
+  ["WB-OASIS-056","West Bengal Oasis Scholarship (SC / ST / OBC)","Backward Classes Welfare Dept, West Bengal","State Govt","West Bengal","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Post-matric fee & maintenance per WB Govt norms","Caste Certificate, Income Certificate, Domicile, Admission Proof, Marksheet, Bank Passbook","West Bengal domicile SC/ST/OBC students.","https://oasis.gov.in/","https://oasis.gov.in/",false],
+  ["WB-AIKYA-057","West Bengal Aikyashree Scholarship (Minority)","WBMDFC, Govt of West Bengal","State Govt","West Bengal","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","Minority",250000,50,"All",false,"Tuition & maintenance support for West Bengal minority students","Minority Self-Declaration, Income Certificate, Domicile, Marksheet, Bank Passbook","West Bengal minority community students (Pre-Matric/Post-Matric/MCM).","https://wbmdfcscholarship.in/","https://wbmdfcscholarship.in/",false],
+  ["WB-KANYA-058","West Bengal Kanyashree Prakalpa (K2 / K3)","Dept of Women & Child Dev, West Bengal","State Govt","West Bengal","Higher Secondary, Undergraduate, Postgraduate","All Recognized Courses","Girl Child",120000,null,"Female",false,"One-time K2 grant (age 18) & monthly K3 PG stipend","Birth/Age Proof, Unmarried Declaration, School/University Bonafide, Bank Passbook","Unmarried West Bengal girls aged 13–19 (K1/K2) or pursuing PG (K3).","https://www.wbkanyashree.gov.in/","https://www.wbkanyashree.gov.in/",false],
+  ["UP-SCHOL-059","UP Scholarship & Fee Reimbursement (Pre & Post-Matric)","Social Welfare & Welfare Depts, UP","State Govt","Uttar Pradesh","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All, SC, ST, OBC, Minority, EWS",250000,null,"All",false,"Tuition fee reimbursement + maintenance allowance","Aadhaar, Domicile Certificate, Income Certificate, Caste Certificate, Fee Receipt, Marksheet, Bank Passbook","UP domicile students across General/OBC/SC/ST/Minority categories.","https://scholarship.up.gov.in/","https://scholarship.up.gov.in/",false],
+  ["KL-EGRANTZ-060","Kerala e-Grantz Post-Matric Scholarship","SC/ST/BC Development Depts, Kerala","State Govt","Kerala","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",100000,null,"All",false,"Fee exemption, monthly stipend & lump-sum grant","Aadhaar, Community Certificate, Income Certificate, Nativity Certificate, Admission Proof, Bank Passbook","Kerala domicile SC/ST/OBC/OEC students admitted under merit/reservation.","https://egrantz.kerala.gov.in/","https://egrantz.kerala.gov.in/",false],
+  ["KL-KSWFC-061","Kerala Vidyasamunnathi Scholarship (KSWFC)","Kerala State Welfare Corp for Forward Communities","State Govt","Kerala","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","EWS, General",400000,null,"All",false,"Annual scholarship per course tier (HS to PG/Professional)","Nativity Certificate, Non-Reservation/Community Proof, Income Certificate, Marksheet, Bank Passbook","Economically backward students from non-reserved communities in Kerala.","https://kswfc.org/","https://kswfc.org/",false],
+  ["KL-CHMK-062","Kerala CH Muhammed Koya Scholarship (Minority Girls)","Directorate of Minority Welfare, Kerala","State Govt","Kerala","Undergraduate, Postgraduate","Graduation, PG & Professional Courses","Minority, Girl Child",800000,50,"Female",false,"Annual scholarship / hostel stipend per Kerala Govt norms","Minority/Nativity Certificate, Income Certificate, Marksheet (>=50%), Fee/Hostel Receipt, Bank Passbook","Kerala domicile Muslim/Latin Christian/Converted Christian girl students.","https://minoritywelfare.kerala.gov.in/","https://minoritywelfare.kerala.gov.in/",false],
+  ["TN-PUDHUMAI-063","Tamil Nadu Pudhumai Penn (Moovalur Ramamirtham Higher Ed) Scheme","Social Welfare Dept, Govt of Tamil Nadu","State Govt","Tamil Nadu","Diploma, Undergraduate","All Recognized Higher Education Courses","Girl Child",null,null,"Female",false,"Rs. 1,000 per month till completion of UG/Diploma","EMIS ID (Class 6-12 Govt School), Aadhaar, College Bonafide, Bank Passbook","Girl students who studied Class 6–12 in Tamil Nadu Govt schools now in higher education.","https://umis.tn.gov.in/","https://www.tn.gov.in/",false],
+  ["TN-ADW-064","Tamil Nadu Adi Dravidar & Tribal Welfare Post-Matric Scholarship","Adi Dravidar & Tribal Welfare Dept, TN","State Govt","Tamil Nadu","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST",250000,null,"All",false,"Tuition fee & maintenance allowance per TN Govt norms","Community Certificate, Income Certificate, Nativity, Fee Receipt, Aadhaar, Bank Passbook","Tamil Nadu domicile SC/ST/SCC students in post-matric studies.","https://umis.tn.gov.in/","https://www.tn.gov.in/",false],
+  ["TN-BCMBC-065","Tamil Nadu BC / MBC / DNC Post-Matric Scholarship","Backward Classes Welfare Dept, Tamil Nadu","State Govt","Tamil Nadu","Diploma, Undergraduate, Postgraduate","All Recognized Courses","OBC",250000,null,"All",false,"Tuition, exam & special fee concession per TN Govt norms","Community Certificate, Income Certificate, Bonafide Certificate, Aadhaar, Bank Passbook","Tamil Nadu domicile BC/MBC/DNC students pursuing higher education.","https://bcmbcmw.tn.gov.in/","https://bcmbcmw.tn.gov.in/",false],
+  ["AP-JVD-066","Andhra Pradesh Jagananna Vidya Deevena (RTF)","Social Welfare Dept, Govt of AP","State Govt","Andhra Pradesh","Diploma, Undergraduate, Postgraduate","Engineering, Medical, Degree, Diploma, ITI","All, SC, ST, OBC, EWS, Minority",250000,null,"All",false,"Full college tuition fee reimbursement per AP Govt norms","Aadhaar, Rice Card / Income Certificate, Caste Certificate, Admission Proof, Bank Passbook","AP students with 75% attendance in eligible Diploma/UG/PG courses.","https://jnanabhumi.ap.gov.in/","https://jnanabhumi.ap.gov.in/",false],
+  ["AP-VASATHI-067","Andhra Pradesh Jagananna Vasathi Deevena (MTF)","Social Welfare Dept, Govt of AP","State Govt","Andhra Pradesh","Diploma, Undergraduate, Postgraduate","Engineering, Medical, Degree, Diploma, ITI","All, SC, ST, OBC, EWS, Minority",250000,null,"All",false,"Annual boarding/lodging allowance (ITI/Polytechnic/Degree/PG)","Aadhaar, Rice Card / Income Certificate, Bonafide Certificate, 75% Attendance, Bank Passbook","AP students eligible for Vidya Deevena to cover hostel/mess costs.","https://jnanabhumi.ap.gov.in/","https://jnanabhumi.ap.gov.in/",false],
+  ["TS-EPASS-068","Telangana ePASS Post-Matric Scholarship (RTF & MTF)","Govt of Telangana","State Govt","Telangana","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC, EWS, Minority",200000,null,"All",false,"Tuition fee reimbursement (RTF) + maintenance (MTF)","Caste Certificate, Income Certificate, Bonafide, CET Allotment / Admission Proof, Bank Passbook","Telangana domicile SC/ST/BC/EBC/Minority students with >=75% attendance.","https://telanganaepass.cgg.gov.in/","https://telanganaepass.cgg.gov.in/",false],
+  ["TS-AMBEDKAR-069","Telangana Ambedkar / Mahatma Jyotiba Phule / Chief Minister Overseas Vidya Nidhi","Govt of Telangana","State Govt","Telangana","Postgraduate, PhD","Master's & PhD Abroad","SC, ST, OBC, Minority, EWS",500000,60,"All",false,"Up to Rs. 20 lakh grant + airfare per Telangana Govt guidelines","Caste & Income Certificate, Foreign Offer Letter, Passport, GRE/TOEFL/IELTS, Marksheet","Telangana students (>=60%) admitted to approved foreign universities.","https://telanganaepass.cgg.gov.in/","https://telanganaepass.cgg.gov.in/",false],
+  ["BR-PMS-070","Bihar Post-Matric Scholarship Portal (SC/ST/BC/EBC)","Education Dept, Govt of Bihar","State Govt","Bihar","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",300000,null,"All",false,"Tuition fee & maintenance grant per Bihar Govt norms","Domicile Certificate, Caste Certificate, Income Certificate, Fee Receipt, Bonafide, Bank Passbook","Bihar domicile SC/ST/BC/EBC students enrolled in recognized courses.","https://pmsonline.bih.nic.in/","https://pmsonline.bih.nic.in/",false],
+  ["BR-KANYA-071","Bihar Mukhyamantri Kanya Utthan Yojana (Graduation)","Education Dept, Govt of Bihar","State Govt","Bihar","Undergraduate","All Graduation Degrees","Girl Child",null,null,"Female",false,"One-time graduation incentive per Bihar Govt norms","Graduation Marksheet, Bihar Domicile, Aadhaar, Bank Passbook","Unmarried/eligible Bihar girl graduates passing from recognized universities.","https://medhasoft.bih.nic.in/","https://medhasoft.bih.nic.in/",false],
+  ["RJ-SJE-072","Rajasthan SJE Post-Matric Scholarship","Social Justice & Empowerment Dept, Rajasthan","State Govt","Rajasthan","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC, EWS",250000,null,"All",false,"Fee reimbursement & monthly maintenance per Rajasthan SJE norms","Jan Aadhaar, Caste Certificate, Income Certificate, Domicile, Fee Receipt, Bank Passbook","Rajasthan domicile SC/ST/OBC/EBC/DNT students.","https://sje.rajasthan.gov.in/","https://sje.rajasthan.gov.in/",false],
+  ["RJ-SCOOTY-073","Rajasthan Kali Bai Bheel Medhavi Chhatra Scooty Yojana","Dept of College Education, Rajasthan","State Govt","Rajasthan","Undergraduate","Graduation / Professional Courses","Girl Child",250000,65,"Female",false,"Scooty / electric scooter incentive for meritorious girls","Jan Aadhaar, Class 12 Marksheet, Income Certificate, College Admission Proof, Domicile","Rajasthan girl toppers in Class 12 enrolled in regular UG courses.","https://hte.rajasthan.gov.in/","https://hte.rajasthan.gov.in/",false],
+  ["GJ-DIGI-074","Digital Gujarat Post-Matric Scholarship (SC/ST/OBC/SEBC)","Social Justice & Tribal Dept, Gujarat","State Govt","Gujarat","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Tuition fee, exam fee & food-bill/hostel assistance","Caste Certificate, Income Certificate, Domicile, Fee Receipt, Marksheet, Bank Passbook","Gujarat domicile SC/ST/SEBC/OBC/NTDNT students.","https://www.digitalgujarat.gov.in/","https://www.digitalgujarat.gov.in/",false],
+  ["GJ-MYSY-075","Gujarat Mukhyamantri Yuva Swavalamban Yojana (MYSY)","KCG, Dept of Education, Gujarat","State Govt","Gujarat","Diploma, Undergraduate","Engineering, Medical, Pharmacy, Diploma, Graduation","All",600000,80,"All",false,"50% tuition fee (up to scheme cap) + hostel & book grant","Class 10/12 Marksheet (>=80 percentile), Income Certificate, Admission Letter, Fee Receipt, Bank Passbook","Gujarat students securing >=80 percentile in 10th/12th pursuing Diploma/UG.","https://mysy.guj.nic.in/","https://mysy.guj.nic.in/",false],
+  ["MP-GAON-076","Madhya Pradesh Gaon Ki Beti / Pratibha Kiran Yojana","Dept of Higher Education, MP","State Govt","Madhya Pradesh","Undergraduate","All Graduation Courses","Girl Child",null,60,"Female",false,"Rs. 500/month (10 months/yr) per MP Higher Ed norms","Samagra ID, Class 12 Marksheet (>=60%), Village/Urban Residence Proof, College Admission, Bank Passbook","MP girl students passing Class 12 with 1st division entering UG.","https://scholarshipportal.mp.nic.in/","https://scholarshipportal.mp.nic.in/",false],
+  ["MP-PMSC-077","Madhya Pradesh Post-Matric Scholarship (SC / ST / OBC)","Govt of Madhya Pradesh","State Govt","Madhya Pradesh","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",300000,null,"All",false,"Tuition fee reimbursement & maintenance per MP Govt norms","Samagra ID, Caste Certificate, Income Certificate, Domicile, Fee Receipt, Bank Passbook","MP domicile SC/ST/OBC students.","https://scholarshipportal.mp.nic.in/","https://scholarshipportal.mp.nic.in/",false],
+  ["OD-SSP-078","Odisha State Scholarship Portal (Post-Matric SC/ST/OBC/SEBC)","ST & SC / Higher Ed Dept, Odisha","State Govt","Odisha","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Course fee & maintenance allowance per Odisha Govt norms","Aadhaar, Caste Certificate, Income Certificate, Residence Certificate, Marksheet, Bank Passbook","Odisha domicile SC/ST/OBC/SEBC/EBC students.","https://scholarship.odisha.gov.in/","https://scholarship.odisha.gov.in/",false],
+  ["OD-KALIA-079","Odisha KALIA Chhatra Brutti (Farmers' Children Technical Ed)","Dept of Agriculture, Odisha","State Govt","Odisha","Diploma, Undergraduate, Postgraduate","Engineering, Medical, Agriculture, Nursing, Diploma","All",null,null,"All",false,"Full tuition, hostel & mess fee support in Govt/approved colleges","Parent KALIA Beneficiary ID, Aadhaar, Admission Proof, Fee Receipt, Bank Passbook","Children of KALIA beneficiary farmers admitted via merit to technical/professional courses.","https://scholarship.odisha.gov.in/","https://scholarship.odisha.gov.in/",false],
+  ["JH-EKALYAN-080","Jharkhand e-Kalyan Post-Matric Scholarship (SC/ST/BC)","Dept of Welfare, Govt of Jharkhand","State Govt","Jharkhand","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Tuition fee & maintenance allowance per Jharkhand Govt norms","Caste Certificate, Income Certificate, Domicile Certificate, Bonafide & Fee Receipt, Marksheet, Bank Passbook","Jharkhand domicile SC/ST/BC students.","https://ekalyan.cgg.gov.in/","https://ekalyan.cgg.gov.in/",false],
+  ["HR-HAR-081","Haryana Har-Chhatravritti Centralized Scholarship Portal","Dept of Higher Education, Haryana","State Govt","Haryana","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, OBC, EWS, Girl Child",250000,null,"All",false,"Post-matric fee & stipend schemes across Haryana departments","Parivar Pehchan Patra (PPP ID), Caste & Income Certificate, Domicile, Fee Receipt, Marksheet, Bank Passbook","Haryana domicile students with PPP ID.","https://harchhatravritti.highereduhry.ac.in/","https://harchhatravritti.highereduhry.ac.in/",false],
+  ["PB-DRAMB-082","Punjab Dr. Ambedkar Scholarship Portal (Post-Matric SC/OBC)","Dept of Social Justice, Punjab","State Govt","Punjab","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, OBC",250000,null,"All",false,"Tuition fee reimbursement & maintenance per Punjab Govt norms","Caste Certificate, Income Certificate, Residence Proof, Fee Receipt, Aadhaar, Bank Passbook","Punjab domicile SC/OBC students.","https://scholarships.punjab.gov.in/","https://scholarships.punjab.gov.in/",false],
+  ["DL-EDIST-083","Delhi e-District Post-Matric & Merit Scholarship (SC/ST/OBC/Minority)","Dept for Welfare of SC/ST/OBC, Govt of NCT Delhi","State Govt","Delhi","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC, Minority",250000,null,"All",false,"Fee reimbursement & merit scholarship per Delhi Govt norms","Aadhaar, Delhi Residence Proof, Caste Certificate, Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Delhi resident SC/ST/OBC/Minority students.","https://edistrict.delhigovt.nic.in/","https://edistrict.delhigovt.nic.in/",false],
+  ["CG-PMSC-084","Chhattisgarh Post-Matric Scholarship Portal","Tribal & SC Development Dept, Chhattisgarh","State Govt","Chhattisgarh","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Tuition & maintenance support per CG Govt norms","Domicile, Caste Certificate, Income Certificate, Fee Receipt, Marksheet, Bank Passbook","Chhattisgarh domicile SC/ST/OBC students.","https://postmatric-scholarship.cg.nic.in/","https://postmatric-scholarship.cg.nic.in/",false],
+  ["AS-STATE-085","Assam Post-Matric Scholarship for SC / ST / OBC Students","WPT&BC Dept, Govt of Assam","State Govt","North East Region","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC",250000,null,"All",false,"Tuition fee & maintenance allowance via NSP","Assam PRC/Domicile, Caste Certificate, Income Certificate, Bonafide, Marksheet, Bank Passbook","Assam domicile SC/ST/OBC students.","https://scholarships.gov.in/","https://assam.gov.in/",false],
+  ["HP-EMEDH-086","Himachal Pradesh e-PASS / Post-Matric Schemes (NSP)","Directorate of Higher Education, HP","State Govt","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","SC, ST, OBC, EWS",250000,null,"All",false,"Post-matric fee & merit support via NSP","HP Bonafide, Caste Certificate, Income Certificate, Marksheet, Aadhaar, Bank Passbook","Himachal Pradesh domicile students applying via NSP.","https://scholarships.gov.in/","https://hpepass.cgg.gov.in/",false],
+
+  // === PRIVATE / CSR FOUNDATIONS (36) ===
+  ["PVT-REL-UG-087","Reliance Foundation Undergraduate Scholarships","Reliance Foundation","Private","All India","Undergraduate","All Streams (Full-time UG)","All",1500000,60,"All",false,"Up to Rs. 2,00,000 over UG degree duration","Class 12 Marksheet, Income Proof, Bonafide Certificate, Aptitude Test Score, Bank Passbook","1st-year regular UG Indian students; household income <= Rs. 15L (priority <= Rs. 2.5L); aptitude test required.","https://www.scholarships.reliancefoundation.org/","https://www.reliancefoundation.org/",true],
+  ["PVT-REL-PG-088","Reliance Foundation Postgraduate Scholarships","Reliance Foundation","Private","All India","Postgraduate","AI, Computer Science, Engineering, Life Sciences, Renewable Energy","All",null,null,"All",false,"Up to Rs. 6,00,000 over PG degree duration","Graduation Marksheet, GATE / Aptitude Score, Admission Proof, Resume/SOP, Bank Passbook","1st-year PG students in eligible STEM & future-ready fields; aptitude test + interview.","https://www.scholarships.reliancefoundation.org/","https://www.reliancefoundation.org/",false],
+  ["PVT-HDFC-089","HDFC Bank Parivartan's ECSS Programme","HDFC Bank (Parivartan CSR)","Private","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Recognized Courses","All",250000,55,"All",false,"Annual scholarship by school/diploma/UG/PG level per HDFC ECSS norms","Marksheet (>=55%), Income Proof / Crisis Proof, Aadhaar, Admission/Fee Receipt, Bank Passbook","Meritorious students from low-income families or facing family/financial crisis.","https://www.hdfcbank.com/personal/about-us/corporate-social-responsibility","https://www.hdfcbank.com/",true],
+  ["PVT-KOTAK-090","Kotak Kanya Scholarship","Kotak Education Foundation","Private","All India","Undergraduate","Engineering, MBBS, Architecture, Design, LLB, Integrated Degrees","Girl Child",600000,75,"Female",false,"Up to Rs. 1.5 lakh per year per Foundation terms","Class 12 Marksheet (>=75%), Income Proof, Admission Letter, Fee Receipt, Aadhaar, Bank Passbook","Girl students in 1st-year professional UG at NAAC/NIRF accredited institutes.","https://kotakeducation.org/","https://kotakeducation.org/",true],
+  ["PVT-KOTAKJR-091","Kotak Junior Scholarship (Mumbai MMR)","Kotak Education Foundation","Private","Maharashtra","Higher Secondary","Class 11 & 12 (Arts, Science, Commerce)","All",320000,85,"All",false,"Monthly scholarship + academic mentorship per Kotak Junior terms","Class 10 Marksheet (>=85%), Income Proof, Mumbai MMR School Admission, Aadhaar, Bank Passbook","Class 10 toppers from Mumbai Metropolitan Region entering Class 11.","https://kotakeducation.org/","https://kotakeducation.org/",false],
+  ["PVT-LIC-092","LIC Golden Jubilee Scholarship Scheme","LIC of India","Private","All India","Higher Secondary, Diploma, Undergraduate","Engineering, Medical, Arts/Science/Commerce, Diploma/ITI","All, Girl Child",250000,60,"All",false,"Annual scholarship per LIC Golden Jubilee circular","Class 10/12 Marksheet (>=60%), Income Certificate, Admission Proof, Aadhaar, Bank Passbook","Economically weaker students pursuing UG/Diploma/ITI + special girl child Class 11-12 track.","https://licindia.in/","https://licindia.in/",false],
+  ["PVT-ONGC-093","ONGC Scholarship for Meritorious Students","ONGC Foundation","Private","All India","Undergraduate, Postgraduate","Engineering, Medical (MBBS), MBA, Master's in Geology/Geophysics","SC, ST, OBC, EWS",450000,60,"All",false,"Rs. 48,000 per annum per ONGC Foundation guidelines","Caste/EWS Certificate, Income Certificate, Marksheet (>=60%), Admission Proof, PAN/Aadhaar, Bank Mandate","1st-year Engineering, MBBS, MBA, or Geology/Geophysics students (SC/ST/OBC/Gen-EWS).","https://ongcscholar.org/","https://ongcscholar.org/",false],
+  ["PVT-JINDAL-094","Sitaram Jindal Foundation Scholarship Scheme","Sitaram Jindal Foundation","Private","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","All Streams, Engineering, Medical, Diploma/ITI","All",400000,55,"All",false,"Monthly scholarship slab across Class 11 to PG/Engineering/Medicine","Marksheet, Income Certificate, Bonafide/Principal Certificate, Fee Receipt, Bank Passbook","Meritorious students from low-income families (relaxed cutoffs for girls & Karnataka).","https://www.sitaramjindalfoundation.org/scholarships-for-students-in-india.php","https://www.sitaramjindalfoundation.org/",false],
+  ["PVT-INFOSYS-095","Infosys Foundation STEM Stars Scholarship","Infosys Foundation","Private","All India","Undergraduate","Engineering / Technology, Medical, STEM","Girl Child",800000,null,"Female",false,"Up to Rs. 1,00,000/yr covering tuition, living & study material","Class 12 Marksheet, JEE/CET/NEET Rank, Income Proof, Admission Letter, Fee Receipt, Bank Passbook","Girl students in 1st-year 4-year STEM degree at NIRF-accredited institutes.","https://www.infosys.org/infosys-foundation.html","https://www.infosys.org/infosys-foundation.html",true],
+  ["PVT-AZIM-096","Azim Premji Foundation Scholarship","Azim Premji Foundation","Private","All India","Undergraduate, Diploma","All Regular UG Degrees & Diplomas","Girl Child",null,null,"Female",false,"Rs. 30,000 per year for full course duration (verify eligible states)","Class 10 & 12 Marksheets (Govt School), Bonafide College Admission, Aadhaar, Bank Passbook","Girl students who completed Class 10 & 12 from Govt schools in notified states entering UG/Diploma.","https://azimpremjifoundation.org/","https://azimpremjifoundation.org/",true],
+  ["PVT-TATA-MED-097","Tata Trusts Medical & Healthcare Scholarships","Tata Trusts","Private","All India","Undergraduate, Postgraduate","MBBS, BDS, Nursing, Pharmacy, Physiotherapy, Public Health","All",null,60,"All",false,"Partial tuition fee reimbursement per Tata Trusts review","Marksheet, Fee Receipt, Income Proof, College Bonafide, Bank Passbook","Meritorious students enrolled in recognized medical & healthcare degrees in India.","https://www.tatatrusts.org/","https://www.tatatrusts.org/",false],
+  ["PVT-TATA-MEANS-098","Tata Trusts Means Grant for School & College","Tata Trusts","Private","Maharashtra, Gujarat","Higher Secondary, Undergraduate","School (Class 8-12) & General UG","All",null,null,"All",false,"Tuition/education fee support for Mumbai/Maharashtra/Gujarat students","Marksheet, Fee Receipt, Income Proof, Bonafide Certificate, Bank Passbook","Students studying in Mumbai/suburbs & select districts needing fee assistance.","https://www.tatatrusts.org/","https://www.tatatrusts.org/",false],
+  ["PVT-JNTATA-099","J.N. Tata Endowment Loan Scholarship (Higher Studies Abroad)","J.N. Tata Endowment","Private","All India","Postgraduate, PhD","Master's, PhD & Post-Doc Abroad","All",null,60,"All",false,"Loan scholarship (plus partial gift award option) per selection","Graduation Marksheet (>=60%), Foreign Offer Letter, SOP, LOR, Passport, Income Proof","Indian graduates (<45 yrs) admitted to recognized foreign PG/PhD programs.","https://jntataendowment.org/","https://jntataendowment.org/",false],
+  ["PVT-NAROTAM-100","Narotam Sekhsaria Foundation PG Scholarship","Narotam Sekhsaria Foundation","Private","All India","Postgraduate","Pure Sciences, Engineering, IT, Architecture, Law, Economics, Management","All",null,null,"All",false,"Interest-free loan scholarship for PG in India & abroad","Graduation Marksheet, Admission Offer, SOP, LOR, Income Proof","Meritorious Indian graduates (<30 yrs) admitted to top PG institutions.","https://pg.nsfoundation.co.in/","https://pg.nsfoundation.co.in/",false],
+  ["PVT-FFE-101","Foundation for Excellence (FFE) Scholarship","Foundation for Excellence India Trust","Private","All India","Undergraduate","B.E./B.Tech, Integrated M.Tech, MBBS, B.Pharm, LLB","All",300000,70,"All",false,"Annual scholarship + mentoring & skill-building support","Class 12 Marksheet (>=70%), JEE/NEET/State CET Rank, Income Proof, Admission Proof, Bank Passbook","1st-year Engineering, MBBS, B.Pharm, or 5-yr LLB students from financially constrained families.","https://ffe.org/","https://ffe.org/",true],
+  ["PVT-SANTOOR-102","Santoor Scholarship Programme (Wipro)","Wipro Cares & Wipro Consumer Care","Private","Karnataka, Andhra Pradesh, Telangana, Chhattisgarh","Undergraduate","All Regular UG Degrees (Humanities, Science, Commerce, Professional)","Girl Child",null,null,"Female",false,"Rs. 24,000 per annum per Santoor Scholarship norms","Class 10 & 12 Marksheets (Govt School), UG Admission Proof, Aadhaar, Bank Passbook","Underprivileged girl students from Govt schools in AP, KA, TS, CG entering UG.","https://www.santoorscholarships.com/","https://www.santoorscholarships.com/",false],
+  ["PVT-BHARTI-103","Bharti Airtel Scholarship Program","Bharti Airtel Foundation","Private","All India","Undergraduate","Electronics, Telecom, IT, CS, Data Science, AI, Emerging Tech","All",850000,null,"All",false,"100% college & hostel/mess fee support + laptop per Foundation norms","JEE/Admission Proof (Top 50 NIRF Engg), Income Proof, Class 12 Marksheet, Bank Passbook","Students admitted to 1st-year tech UG in top-50 NIRF engineering institutes.","https://bhartifoundation.org/","https://bhartifoundation.org/",false],
+  ["PVT-ABG-104","Aditya Birla Scholarship Programme","Aditya Birla Group","Private","All India","Undergraduate, Postgraduate","Engineering (IITs/BITS), Management (IIMs/XLRI), Law (NLUs)","All",null,null,"All",false,"Annual scholarship covering tuition/academic expenses at partner campuses","Admission Letter (Partner IIT/IIM/NLU/BITS), Academic Record, Essay, Interview","Students admitted to partner IITs, IIMs, XLRI, BITS Pilani, and top NLUs.","https://www.adityabirlascholars.net/","https://www.adityabirlascholars.net/",false],
+  ["PVT-OPJEMS-105","OP Jindal Engineering & Management Scholarship (OPJEMS)","OP Jindal Group","Private","All India","Undergraduate, Postgraduate","Engineering & Management (Partner Institutes)","All",null,null,"All",false,"Annual merit scholarship per OPJEMS selection","Partner Institute Rank/CGPA Proof, Resume, Online Test & Interview","Top-ranked students in partner engineering & management institutes.","https://www.opjems.com/","https://www.opjems.com/",false],
+  ["PVT-LT-106","L&T Build India Scholarship (M.Tech Construction Tech)","Larsen & Toubro (L&T)","Private","All India","Postgraduate","M.Tech in Construction Technology & Management (IITs/NITs)","All",null,65,"All",false,"Sponsored M.Tech tuition at IIT/NIT + monthly stipend + L&T placement","B.E./B.Tech Civil/Electrical Marksheet (>=65%), Written Test & Interview","Final-year Civil/Electrical Engineering students pursuing sponsored M.Tech.","https://www.lntecc.com/","https://www.lntecc.com/",false],
+  ["PVT-SCHAEFF-107","Schaeffler India Hope Engineering Scholarship","Schaeffler India","Private","All India","Undergraduate","Engineering (Mechanical, Electrical, Electronics, Mechatronics, Production)","All",500000,60,"All",false,"Annual scholarship per Schaeffler India CSR guidelines","Class 12 Marksheet (>=60%), Income Proof, Engineering Admission Proof, Bank Passbook","1st-year engineering students from economically weaker families.","https://www.schaeffler.co.in/","https://www.schaeffler.co.in/",false],
+  ["PVT-ROLLS-108","Rolls-Royce Unnati Scholarship for Women Engineering Students","Rolls-Royce India","Private","All India","Undergraduate","Engineering (Aerospace, Marine, Electronics, Computers, etc.)","Girl Child",null,60,"Female",false,"Financial support + mentorship for women in engineering","Class 10/12 & Semester Marksheets (>=60%), Admission Proof, Aadhaar, Bank Passbook","Girl students in 1st–3rd year of AICTE-recognized engineering degrees.","https://www.rolls-royce.com/","https://www.rolls-royce.com/",false],
+  ["PVT-IOCL-109","IndianOil Educational Scholarship Scheme","Indian Oil Corporation Ltd (IOCL)","Private","All India","Higher Secondary, Diploma, Undergraduate, Postgraduate","Class 11–12, ITI, Engineering, MBBS, MBA","All, SC, ST, OBC",100000,65,"All",false,"Monthly scholarship per IOCL scheme norms","Marksheet (>=65%), Income Certificate, Admission Proof, Caste/PwD Proof (if applicable), Bank Passbook","Meritorious students from low-income families across ITI, 10+2, Engg, MBBS, MBA.","https://iocl.com/","https://iocl.com/",false],
+  ["PVT-NTPC-110","NTPC Scholarship Scheme for Engineering Students","NTPC Limited","Private","All India","Undergraduate","Engineering (Electrical, Instrumentation, Mechanical, CS, Civil)","SC, ST, PwD",null,null,"All",false,"Monthly scholarship from 2nd year till completion per NTPC norms","Caste/UDID Certificate, 1st Year Engineering Marksheet, Bonafide Certificate, Bank Passbook","SC/ST/PwD students in 2nd year of full-time Engineering degrees.","https://www.ntpc.co.in/","https://www.ntpc.co.in/",false],
+  ["PVT-COLGATE-111","Colgate Keep India Smiling Foundational Scholarship","Colgate-Palmolive (India)","Private","All India","Higher Secondary, Diploma, Undergraduate","Class 11, Graduation, Diploma, BDS, Sports","All",500000,60,"All",false,"Annual scholarship + mentorship per Colgate CSR guidelines","Marksheet, Income Proof, Admission Proof, Aadhaar, Bank Passbook","Meritorious students across school, UG, BDS, and sports needing financial aid.","https://www.colgatepalmolive.co.in/","https://www.colgatepalmolive.co.in/",false],
+  ["PVT-NIKON-112","Nikon Scholarship Program","Nikon India","Private","All India","Diploma, Undergraduate, Postgraduate","Photography Courses (>=3 months duration)","All",600000,null,"All",false,"Up to Rs. 1,00,000 per Nikon Scholarship guidelines","Class 12 Marksheet, Photography Course Admission Proof, Income Proof, Bank Passbook","Students enrolled in photography-related courses >=3 months.","https://www.nikon.co.in/","https://www.nikon.co.in/",false],
+  ["PVT-LEGRAND-113","Legrand Empowering Scholarship Program","Legrand India","Private","All India","Undergraduate","B.E./B.Tech, B.Arch, BBA, B.Com, B.Sc. (Finance/Science)","Girl Child",500000,70,"Female",false,"60%–100% tuition fee support up to Rs. 60,000–1,00,000/yr","Class 10 & 12 Marksheets (>=70%), Income Proof, Admission Letter, Fee Receipt, Bank Passbook","Meritorious girl students pursuing Engineering, Architecture, Finance, or Science.","https://www.legrand.co.in/","https://www.legrand.co.in/",false],
+  ["PVT-SIEMENS-114","Siemens Scholarship Program","Siemens India","Private","All India","Undergraduate","Engineering (Mechanical, Electrical, Electronics, CS, IT, Instrumentation)","All",200000,60,"All",false,"Annual tuition reimbursement + living allowance + internships","Class 10 (>=60%) & 12 (>=50% PCM) Marksheets, Govt Engg Admission, Income Proof, Bank Passbook","1st-year students at Govt engineering colleges from low-income families (50% reserved for girls).","https://www.siemens.co.in/","https://www.siemens.co.in/",false],
+  ["PVT-KCM-PG-115","K.C. Mahindra Scholarships for Post-Graduate Studies Abroad","K.C. Mahindra Education Trust","Private","All India","Postgraduate","Postgraduate Studies Abroad","All",null,null,"All",false,"Interest-free loan scholarship (up to Rs. 5–10L) per KCMET norms","Graduation Marksheet, Foreign Admission Letter, SOP, LOR, Passport","Indian graduates with First Class degree admitted to reputed foreign universities.","https://www.kcmet.org/","https://www.kcmet.org/",false],
+  ["PVT-MAITS-116","Mahindra All India Talent Scholarship (MAITS)","K.C. Mahindra Education Trust","Private","All India","Diploma","Job-Oriented Diploma Courses at Govt Polytechnics","All",null,60,"All",false,"Rs. 10,000/yr for 3 years per KCMET norms","Class 10/12 Marksheet (>=60%), Polytechnic Admission Proof, Income Proof, Bank Passbook","Economically disadvantaged students entering job-oriented Polytechnic Diplomas.","https://www.kcmet.org/","https://www.kcmet.org/",false],
+  ["PVT-INLAKS-117","Inlaks Shivdasani Scholarships (PG Abroad)","Inlaks Shivdasani Foundation","Private","All India","Postgraduate, PhD","Master's / M.Phil / PhD at Top Foreign Universities","All",null,null,"All",false,"Covers tuition, living & one-way travel up to USD 100,000 cap","Academic Transcripts, Foreign Offer Letter, SOP, LOR, Passport","Exceptional Indian graduates (<30 yrs) admitted to top US/UK/European universities.","https://www.inlaksfoundation.org/","https://www.inlaksfoundation.org/",false],
+  ["PVT-SDEF-118","Swami Dayanand Education Foundation Merit-cum-Means Scholarship","Swami Dayanand Education Foundation","Private","All India","Undergraduate","Engineering, Medical, Architecture & Other UG Degrees","All",800000,75,"All",false,"Up to Rs. 50,000/yr per Foundation tiers","Class 12 Marksheet (>=75%) / CGPA >=7.5, Income Proof, Admission Letter, Fee Receipt, Bank Passbook","Students in Govt/private colleges pursuing Engg, Medical, Arch, or other UG degrees.","https://www.swamidayanand.org/","https://www.swamidayanand.org/",false],
+  ["PVT-AKDN-119","Aga Khan Foundation International Scholarship Programme","Aga Khan Foundation","Private","All India","Postgraduate, PhD","Master's & PhD Studies","All",null,null,"All",false,"50% grant + 50% loan for tuition & living expenses","Academic Marksheets, University Offer, Financial Need Statement, LOR","Outstanding students from developing countries (including India) with no other funding.","https://www.akdn.org/","https://www.akdn.org/",false],
+  ["PVT-DHIRU-120","Dhirubhai Ambani Scholarship Programme","Reliance Foundation","Private","All India","Undergraduate","All Degree & Diploma Streams (Specially Abled / State Toppers)","PwD",450000,null,"All",true,"Annual scholarship support (verify active intake on reliancefoundation.org)","Class 12 Marksheet, UDID/Disability Certificate (if PwD), Income Proof, Admission Proof, Bank Passbook","Historically supports meritorious Class 12 toppers & differently-abled students.","https://www.reliancefoundation.org/","https://www.reliancefoundation.org/",false],
+  ["PVT-JSW-121","JSW Udaan Scholarship","JSW Foundation","Private","Karnataka, Maharashtra, Tamil Nadu, Odisha","Diploma, Undergraduate, Postgraduate","Engineering, Medical, ITI, Diploma, General UG/PG","All",800000,60,"All",false,"Annual scholarship per JSW plant-location guidelines","Marksheet, Residence Proof (Plant Catchment Area), Income Proof, Fee Receipt, Bank Passbook","Students residing near JSW plant locations pursuing higher/technical education.","https://www.jsw.in/","https://www.jsw.in/",false],
+  ["PVT-CUMMINS-122","Cummins India Scholarship Program","Cummins India Foundation","Private","Maharashtra, Madhya Pradesh, Gujarat, Tamil Nadu","Diploma, Undergraduate","Engineering Degree & Technical Diploma","All",600000,60,"All",false,"Tuition & exam fee support + mentoring per Foundation norms","Class 10/12 Marksheet (>=60%), Income Proof, Engineering/Diploma Admission, Bank Passbook","Meritorious engineering/diploma students from financially weak backgrounds in select states.","https://www.cummins.com/","https://www.cummins.com/",false],
+
+  // === UNIVERSITIES & RESEARCH (10) ===
+  ["UNIV-PMRF-123","Prime Minister's Research Fellowship (PMRF)","Ministry of Education / IITs / IISc / IISERs / NITs","University","All India","PhD","Science & Technology Research","All",null,80,"All",false,"Rs. 70,000–80,000/month + Rs. 2L annual research grant","CGPA >=8.0 / GATE Score, PhD Admission at PMRF Institute, Research Proposal, Bank Passbook","Direct or lateral entry PhD scholars at IISc, IITs, IISERs, IIITs, NITs & select universities.","https://www.pmrf.in/","https://www.pmrf.in/",true],
+  ["UNIV-IIT-124","IIT Merit-cum-Means (MCM) & SC/ST/PwD Fee Waiver","All Indian Institutes of Technology (IITs)","University","All India","Undergraduate","B.Tech / Dual Degree / B.S.","All, SC, ST, PwD",500000,null,"All",false,"100% tuition waiver (SC/ST/PwD & income < Rs. 1L) or 2/3rd waiver (income Rs. 1L–5L) + pocket allowance","JEE Advanced Admission, Family Income Certificate, Caste/UDID Certificate (if applicable), Bank Passbook","Regular B.Tech/BS students at IITs meeting parental income / category norms.","https://www.education.gov.in/","https://www.education.gov.in/",false],
+  ["UNIV-NIT-125","NIT / IIIT Tuition Fee Remission (Income-Based & SC/ST/PwD)","National Institutes of Technology (NITs / IIITs)","University","All India","Undergraduate","B.Tech / B.Arch","All, SC, ST, PwD",500000,null,"All",false,"Full tuition remission (SC/ST/PwD & income < Rs. 1L) and 2/3rd remission (Rs. 1L–5L)","JEE Main Admission, Income Certificate, Caste/UDID Certificate, Semester Fee Receipt","B.Tech/B.Arch students at NITs/IIITs meeting MoE fee remission norms.","https://www.education.gov.in/","https://www.education.gov.in/",false],
+  ["UNIV-IISC-126","IISc Bengaluru / IISER Institutional & Research Fellowships","IISc & IISERs","University","All India","Undergraduate, Postgraduate, PhD","Basic Sciences, Engineering & Interdisciplinary Research","All",null,null,"All",false,"Monthly institutional fellowship / tuition assistance per IISc/IISER norms","Admission Letter, Academic Transcripts, GATE/NET/IAT Score, Bank Passbook","Students admitted to IISc/IISER UG, M.Tech, M.Sc., or PhD programs.","https://iisc.ac.in/","https://iisc.ac.in/",false],
+  ["UNIV-DU-127","University of Delhi (DU) Financial Support Scheme (FSS)","University of Delhi","University","Delhi","Undergraduate, Postgraduate","All Regular DU Courses","EWS, All",800000,null,"All",false,"50% to 100% fee waiver per DU Student Welfare slabs","DU College ID Card, Family Income Certificate, Fee Receipt, Previous Marksheet, Bank Passbook","Full-time regular DU students from economically weaker families.","https://www.du.ac.in/","https://www.du.ac.in/",false],
+  ["UNIV-BHU-128","Banaras Hindu University (BHU) Merit-cum-Means & Student Aid","Banaras Hindu University","University","Uttar Pradesh","Undergraduate, Postgraduate, PhD","All BHU Courses","All",null,null,"All",false,"Annual tuition fee concession & student aid fund per BHU rules","BHU Student ID, Income Certificate, Previous Semester Grade Card, Fee Receipt, Bank Passbook","Regular BHU students needing financial support.","https://www.bhu.ac.in/","https://www.bhu.ac.in/",false],
+  ["UNIV-VTU-129","VTU Student Financial Assistance & Endowment Scholarships","Visvesvaraya Technological University (VTU)","University","Karnataka","Undergraduate, Postgraduate","B.E., B.Tech, M.Tech, MBA, MCA","All",null,null,"All",false,"University endowment awards & student welfare aid per VTU circulars","VTU USN / ID Card, Marksheet, Income Certificate, Bonafide Certificate, Bank Passbook","Students enrolled in VTU Belagavi and affiliated Karnataka engineering colleges.","https://vtu.ac.in/","https://vtu.ac.in/",false],
+  ["UNIV-UOM-130","University of Mysore / State University Endowments & Freeships","University of Mysore & Karnataka State Universities","University","Karnataka","Undergraduate, Postgraduate, PhD","Arts, Science, Commerce, Law, Education","All",300000,60,"All",false,"Merit gold-medal endowments, freeships & hostel waivers","University ID Card, Marksheet, Income Certificate, Fee Receipt, Bank Passbook","Regular students at University of Mysore & state universities.","https://uni-mysore.ac.in/","https://uni-mysore.ac.in/",false],
+  ["UNIV-IGNOU-131","IGNOU Fee Exemption Scheme for SC/ST Students","Indira Gandhi National Open University (IGNOU)","University","All India","Undergraduate, Postgraduate, Diploma","BA, B.Com, B.Sc, Certificate & Diploma Programs","SC, ST",null,null,"All",false,"Program fee exemption for eligible fresh/re-registered SC/ST learners","SC/ST Caste Certificate, Aadhaar, IGNOU Enrollment Details, Income Certificate (if notified)","Unemployed SC/ST students enrolled in notified IGNOU programs (not availing other fee aid).","https://www.ignou.ac.in/","https://www.ignou.ac.in/",false],
+  ["UNIV-JBNSTS-132","JBNSTS Senior & Junior Bigyani Kanya Medha Britti","Jagadis Bose National Science Talent Search","University","West Bengal","Higher Secondary, Undergraduate","Basic Sciences, Engineering & Medicine","All, Girl Child",null,null,"All",false,"Monthly scholarship + book grant + mentorship workshops","Class 10/12 Marksheet, West Bengal School/College Admission, Selection Exam & Interview","Meritorious science students studying in West Bengal institutions.","https://jbnsts.ac.in/","https://jbnsts.ac.in/",false]
+];
+
+const DEFAULT_SCHOLARSHIPS = RAW_SCHEMES.map((r, i) => ({
+  id: i + 1,
+  code: r[0], name: r[1], provider: r[2], scheme_type: r[3], state: r[4],
+  level: r[5], course: r[6], category: r[7], income_limit: r[8], min_marks: r[9],
+  gender: r[10], pwd_only: r[11], amount: r[12], documents: r[13], eligibility: r[14],
+  description: `${r[2]} scheme supporting ${r[5]} students in ${r[6]} (${r[4]}).`,
+  process: `Check complete eligibility and apply via official portal: ${r[15]}`,
+  status: "Check Portal",
+  deadline: `Verify active cycle dates on ${r[15].replace(/^https?:\/\//, "").replace(/\/$/, "")}`,
+  apply_url: r[15], source_url: r[16], verified_date: TODAY, featured: r[17]
+}));
+
+let scholarships = JSON.parse(localStorage.getItem("sm_scholarships_v4") || "null") || DEFAULT_SCHOLARSHIPS;
+let savedIds = JSON.parse(localStorage.getItem("sm_saved") || "[]");
+let tracked = JSON.parse(localStorage.getItem("sm_tracked") || "{}");
+let recentIds = JSON.parse(localStorage.getItem("sm_recent") || "[]");
+let docSelectedIds = JSON.parse(localStorage.getItem("sm_doc_schemes") || "[1,13,87]");
+let docOwnedKeys = JSON.parse(localStorage.getItem("sm_doc_owned") || "[]");
+let compareIds = [1, 13, 87];
+
+function persist() {
+  localStorage.setItem("sm_scholarships_v4", JSON.stringify(scholarships));
+  localStorage.setItem("sm_saved", JSON.stringify(savedIds));
+  localStorage.setItem("sm_tracked", JSON.stringify(tracked));
+  localStorage.setItem("sm_recent", JSON.stringify(recentIds));
+  localStorage.setItem("sm_doc_schemes", JSON.stringify(docSelectedIds));
+  localStorage.setItem("sm_doc_owned", JSON.stringify(docOwnedKeys));
+}
+
+function esc(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function showPage(id) {
+  document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+  document.getElementById("page-" + id).classList.add("active");
+  if (id === "home") renderHome();
+  if (id === "browse") renderBrowse();
+  if (id === "compare") renderCompare();
+  if (id === "documents") renderDocSetup();
+  if (id === "dashboard") renderDashboard();
+  if (id === "admin") renderAdmin();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function heroSearchGo() {
+  const query = document.getElementById("hero-search").value;
+  resetFilters(false);
+  document.getElementById("f-q").value = query;
+  currentPage = 1;
+  showPage("browse");
+}
+
+function quickKeyword(kw) {
+  resetFilters(false);
+  document.getElementById("f-q").value = kw;
+  currentPage = 1;
+  showPage("browse");
+}
+
+function quickFilterType(type) {
+  resetFilters(false);
+  document.getElementById("f-type").value = type;
+  currentPage = 1;
+  showPage("browse");
+}
+
+function resetFilters(rerender = true) {
+  ["f-q","f-state","f-level","f-category","f-type","f-course","f-income","f-marks"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-sort").value = "featured";
+  currentPage = 1;
+  if (rerender) renderBrowse();
+}
+
+function resetPageAndRender() { currentPage = 1; renderBrowse(); }
+
+function matchesSearchQuery(s, q) {
+  const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  const haystack = [
+    s.code, s.name, s.provider, s.scheme_type, s.description,
+    s.eligibility, s.documents, s.level, s.course, s.state, s.category, s.amount, s.gender
+  ].join(" ").toLowerCase();
+
+  return tokens.every(tok => {
+    const syn = SYNONYMS[tok];
+    return haystack.includes(tok) || (syn && haystack.includes(syn));
+  });
+}
+
+function cardHTML(s, showCmp = false) {
+  const checked = compareIds.includes(s.id) ? "checked" : "";
+  return `
+    <div class="lav-card rounded-2xl p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center text-xs mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-semibold">${esc(s.scheme_type)}</span>
+          ${showCmp ? `<label class="text-gray-600 cursor-pointer"><input type="checkbox" ${checked} onchange="toggleCompare(${s.id})" /> Compare</label>` : `<span class="text-gray-500">${esc(s.state)}</span>`}
+        </div>
+        <h3 class="font-bold text-lg text-gray-900 mb-1">${esc(s.name)}</h3>
+        <p class="text-xs text-purple-700 font-medium mb-2">${esc(s.provider)}</p>
+        <p class="text-xs text-gray-600 mb-3">${esc(s.description)}</p>
+        <div class="text-xs text-gray-700 space-y-1 mb-4">
+          <div><strong>State:</strong> ${esc(s.state)} | <strong>Category:</strong> ${esc(s.category)}</div>
+          <div><strong>Income Limit:</strong> ${s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"}</div>
+          <div><strong>Benefits:</strong> ${esc(s.amount)}</div>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-purple-100 flex justify-between items-center text-xs">
+        <a href="${esc(s.apply_url)}" target="_blank" rel="noopener" class="text-purple-700 underline">Official Portal ↗</a>
+        <button onclick="openDetail(${s.id})" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white font-semibold">View Details</button>
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  document.getElementById("stat-count").textContent = scholarships.length;
+  document.getElementById("home-all-cnt").textContent = `(${scholarships.length})`;
+  document.getElementById("featured-grid").innerHTML = scholarships.filter(s => s.featured).slice(0, 6).map(s => cardHTML(s)).join("");
+}
+
+function renderBrowse() {
+  const q = document.getElementById("f-q").value;
+  const st = document.getElementById("f-state").value.toLowerCase();
+  const lvl = document.getElementById("f-level").value.toLowerCase();
+  const cat = document.getElementById("f-category").value.toLowerCase();
+  const typ = document.getElementById("f-type").value;
+  const crsRaw = document.getElementById("f-course").value.trim().toLowerCase();
+  const crs = SYNONYMS[crsRaw] || crsRaw;
+  const inc = Number(document.getElementById("f-income").value) || null;
+  const mrk = Number(document.getElementById("f-marks").value) || null;
+  const srt = document.getElementById("f-sort").value;
+
+  let list = scholarships.filter(s => {
+    if (!matchesSearchQuery(s, q)) return false;
+    if (st && s.state.toLowerCase() !== "all india" && !s.state.toLowerCase().includes(st)) return false;
+    if (lvl && !s.level.toLowerCase().includes(lvl)) return false;
+    if (cat && s.category.toLowerCase() !== "all" && !s.category.toLowerCase().includes(cat)) return false;
+    if (typ && s.scheme_type !== typ) return false;
+    if (crs && !s.course.toLowerCase().includes("all") && !s.course.toLowerCase().includes(crs)) return false;
+    if (inc && s.income_limit && inc > s.income_limit) return false;
+    if (mrk && s.min_marks && mrk < s.min_marks) return false;
+    return true;
+  });
+
+  if (srt === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (srt === "income") list.sort((a, b) => (b.income_limit || 0) - (a.income_limit || 0));
+  else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PER_PAGE;
+  const paged = list.slice(start, start + PER_PAGE);
+
+  document.getElementById("browse-count").textContent = `Showing ${paged.length} of ${list.length} matching scholarships (Page ${currentPage} of ${totalPages})`;
+  document.getElementById("cmp-count").textContent = compareIds.length;
+  document.getElementById("browse-grid").innerHTML = paged.length
+    ? paged.map(s => cardHTML(s, true)).join("")
+    : `<div class="col-span-3 text-center py-10 text-gray-500">No schemes matched your filters. <button onclick="resetFilters()" class="text-purple-700 underline font-semibold">Reset all filters</button></div>`;
+
+  let pagHTML = "";
+  if (totalPages > 1) {
+    pagHTML += `<button ${currentPage === 1 ? "disabled" : ""} onclick="goPage(${currentPage - 1})" class="px-3 py-1.5 rounded-lg border border-purple-200 text-sm disabled:opacity-40">Prev</button>`;
+    for (let p = 1; p <= totalPages; p++) {
+      pagHTML += `<button onclick="goPage(${p})" class="px-3 py-1.5 rounded-lg text-sm ${p === currentPage ? "bg-purple-700 text-white" : "border border-purple-200 text-purple-800"}">${p}</button>`;
+    }
+    pagHTML += `<button ${currentPage === totalPages ? "disabled" : ""} onclick="goPage(${currentPage + 1})" class="px-3 py-1.5 rounded-lg border border-purple-200 text-sm disabled:opacity-40">Next</button>`;
+  }
+  document.getElementById("browse-pagination").innerHTML = pagHTML;
+}
+
+function goPage(p) { currentPage = p; renderBrowse(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function toggleCompare(id) {
+  if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+  else if (compareIds.length < 4) compareIds.push(id);
+  document.getElementById("cmp-count").textContent = compareIds.length;
+}
+
+function openDetail(id) {
+  const s = scholarships.find(x => x.id === id);
+  if (!s) return;
+  recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 5);
+  persist();
+  document.getElementById("m-title").textContent = s.name;
+  const isSaved = savedIds.includes(id);
+  document.getElementById("m-body").innerHTML = `
+    <div class="text-purple-700 font-semibold">${esc(s.provider)} • ${esc(s.code)}</div>
+    <p>${esc(s.description)}</p>
+    <div class="grid sm:grid-cols-2 gap-2 bg-purple-50 p-3 rounded-xl text-xs">
+      <div><strong>State:</strong> ${esc(s.state)}</div>
+      <div><strong>Level:</strong> ${esc(s.level)}</div>
+      <div><strong>Category:</strong> ${esc(s.category)}</div>
+      <div><strong>Course:</strong> ${esc(s.course)}</div>
+      <div><strong>Income Limit:</strong> ${s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"}</div>
+      <div><strong>Min Marks:</strong> ${s.min_marks ? s.min_marks + "%" : "Verify on Portal"}</div>
+      <div class="sm:col-span-2"><strong>Deadline:</strong> ${esc(s.deadline)} (Verified: ${esc(s.verified_date)})</div>
+    </div>
+    <div><strong>Benefits:</strong> ${esc(s.amount)}</div>
+    <div><strong>Eligibility:</strong> ${esc(s.eligibility)}</div>
+    <div><strong>Documents:</strong> ${esc(s.documents)}</div>
+    <div><strong>Process:</strong> ${esc(s.process)}</div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t">
+      <a href="${esc(s.apply_url)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-purple-700 text-white font-semibold">Apply Officially ↗</a>
+      <a href="${esc(s.source_url)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl border border-purple-300 text-purple-800 font-semibold">Official Source ↗</a>
+      <button onclick="toggleSave(${s.id}); openDetail(${s.id});" class="px-4 py-2 rounded-xl bg-purple-100 text-purple-800 font-semibold">${isSaved ? "Unsave" : "Save Scholarship"}</button>
+      <button onclick="trackScheme(${s.id}, 'In Progress')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold">Track Application</button>
+    </div>`;
+  document.getElementById("detail-modal").classList.remove("hidden");
+  document.getElementById("detail-modal").classList.add("flex");
+}
+function closeDetail() { document.getElementById("detail-modal").classList.add("hidden"); }
+
+function toggleSave(id) {
+  savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+  persist();
+}
+function trackScheme(id, status) {
+  tracked[id] = status;
+  persist();
+  alert("Added to Application Tracker (" + status + ")");
+}
+
+function evaluateProfile(prof) {
+  const eligible = [], ineligible = [], needsInfo = [];
+  for (const s of scholarships) {
+    if (s.status === "Expired") { ineligible.push({ s, reasons: ["Marked Expired."] }); continue; }
+    const fail = [], miss = [];
+    const st = s.state.toLowerCase();
+    if (st !== "all india") {
+      if (st === "north east region" && !["assam","manipur","meghalaya","mizoram","nagaland","sikkim","tripura","arunachal pradesh"].includes(prof.state.toLowerCase())) {
+        fail.push("Restricted to North East Region domicile.");
+      } else if (st !== "north east region" && !st.includes(prof.state.toLowerCase())) {
+        fail.push(`Requires ${s.state} domicile.`);
+      }
+    }
+    if (!s.level.toLowerCase().includes(prof.level.toLowerCase())) fail.push(`Only for ${s.level}.`);
+    if (s.gender !== "All" && prof.gender !== s.gender) {
+      if (prof.gender === "Prefer not to say") miss.push(`Gender verification needed (${s.gender}).`);
+      else fail.push(`Restricted to ${s.gender} candidates.`);
+    }
+    if (s.pwd_only && !prof.pwd) fail.push("Restricted to students with >=40% disability.");
+    if (!s.category.toLowerCase().includes("all") && !s.category.toLowerCase().includes("girl") && !s.category.toLowerCase().includes("pwd")) {
+      if (!s.category.toLowerCase().includes(prof.cat.toLowerCase())) fail.push(`Intended for ${s.category} category.`);
+    }
+    if (s.income_limit !== null) {
+      if (prof.income === null) miss.push(`Income needed (limit Rs. ${s.income_limit.toLocaleString("en-IN")}).`);
+      else if (prof.income > s.income_limit) fail.push(`Income exceeds Rs. ${s.income_limit.toLocaleString("en-IN")}.`);
+    }
+    if (s.min_marks !== null) {
+      if (prof.marks === null) miss.push(`Marks % needed (min ${s.min_marks}%).`);
+      else if (prof.marks < s.min_marks) fail.push(`Marks below minimum ${s.min_marks}%.`);
+    }
+    if (fail.length) ineligible.push({ s, reasons: fail });
+    else if (miss.length) needsInfo.push({ s, miss });
+    else eligible.push({ s });
+  }
+  return { eligible, ineligible, needsInfo };
+}
+
+function runEligibility() {
+  const prof = {
+    state: document.getElementById("e-state").value,
+    level: document.getElementById("e-level").value,
+    course: document.getElementById("e-course").value,
+    marks: document.getElementById("e-marks").value ? Number(document.getElementById("e-marks").value) : null,
+    income: document.getElementById("e-income").value ? Number(document.getElementById("e-income").value) : null,
+    cat: document.getElementById("e-cat").value,
+    gender: document.getElementById("e-gender").value,
+    pwd: document.getElementById("e-pwd").value === "yes"
+  };
+  const res = evaluateProfile(prof);
+  document.getElementById("eligibility-results").innerHTML = `
+    <div>
+      <h2 class="text-xl font-bold text-emerald-800 mb-3">Potentially Eligible (${res.eligible.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.eligible.map(x => `
+        <div class="lav-card rounded-2xl p-5 border-emerald-200">
+          <div class="font-bold">${esc(x.s.name)}</div>
+          <div class="text-xs text-purple-700">${esc(x.s.provider)} • ${esc(x.s.scheme_type)}</div>
+          <p class="text-xs text-gray-600 my-1">${esc(x.s.amount)}</p>
+          <a href="${esc(x.s.apply_url)}" target="_blank" rel="noopener" class="text-xs font-semibold text-purple-700 underline">Official Link ↗</a>
+        </div>`).join("")}</div>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-amber-800 mb-3">Needs Additional Info (${res.needsInfo.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.needsInfo.map(x => `
+        <div class="lav-card rounded-2xl p-5 border-amber-200"><div class="font-bold">${esc(x.s.name)}</div><div class="text-xs text-amber-800 mt-1">${x.miss.map(esc).join(" ")}</div></div>`).join("")}</div>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-red-800 mb-3">Not Eligible (${res.ineligible.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.ineligible.slice(0, 20).map(x => `
+        <div class="lav-card rounded-2xl p-5 border-red-100"><div class="font-bold">${esc(x.s.name)}</div><div class="text-xs text-red-700 mt-1">${x.reasons.map(esc).join(" ")}</div></div>`).join("")}</div>
+      ${res.ineligible.length > 20 ? `<p class="text-xs text-gray-500 mt-2">Showing first 20 of ${res.ineligible.length} ineligible schemes.</p>` : ""}
+    </div>`;
+}
+
+async function sendChat(e) {
+  e.preventDefault();
+  const input = document.getElementById("chat-input");
+  const q = input.value.trim();
+  if (!q) return;
+  const lang = document.getElementById("ai-lang").value;
+  const apiKey = document.getElementById("gemini-key").value.trim();
+  const box = document.getElementById("chat-box");
+
+  const u = document.createElement("div");
+  u.className = "ml-auto max-w-xl rounded-2xl bg-purple-700 text-white px-4 py-3 text-sm";
+  u.textContent = q;
+  box.appendChild(u);
+  input.value = "";
+
+  const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  let matched = scholarships.map(s => {
+    const text = (s.name + " " + s.provider + " " + s.scheme_type + " " + s.state + " " + s.description + " " + s.documents + " " + s.category + " " + s.course + " " + s.level).toLowerCase();
+    const hits = words.reduce((acc, w) => acc + (text.includes(w) || (SYNONYMS[w] && text.includes(SYNONYMS[w])) ? 1 : 0), 0);
+    return { s, hits };
+  }).sort((a, b) => b.hits - a.hits).filter(x => x.hits > 0).slice(0, 5).map(x => x.s);
+  if (!matched.length) matched = scholarships.slice(0, 4);
+
+  let answerText = "";
+  if (apiKey) {
+    try {
+      const ctx = matched.map(s => `${s.name} | Provider:${s.provider} | State:${s.state} | Eligibility:${s.eligibility} | Docs:${s.documents} | URL:${s.apply_url} | Deadline:${s.deadline}`).join("\n");
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Answer strictly from these verified Indian scholarship records in ${lang}. Never invent deadlines or rules.\nRECORDS:\n${ctx}\n\nQUESTION: ${q}` }] }]
+        })
+      });
+      const data = await resp.json();
+      answerText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    } catch (_) {}
+  }
+
+  if (!answerText) {
+    const intro = lang === "Hindi" ? "सत्यापित डेटाबेस से संबंधित छात्रवृत्तियाँ:" :
+                  lang === "Kannada" ? "ಪರಿಶೀಲಿಸಿದ ಡೇಟಾಬೇಸ್‌ನಿಂದ ಸಂಬಂಧಿತ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು:" :
+                  "Verified scholarships matching your query:";
+    answerText = intro + "\n\n" + matched.map(s =>
+      `• ${s.name} (${s.provider})\n  Eligibility: ${s.eligibility}\n  Documents: ${s.documents}\n  Deadline: ${s.deadline}\n  Official Portal: ${s.apply_url}`
+    ).join("\n\n") + "\n\nNote: Confirm active cycle dates on the official portal. Eligibility never guarantees selection.";
+  }
+
+  const a = document.createElement("div");
+  a.className = "mr-auto max-w-2xl rounded-2xl bg-purple-50 border border-purple-200 px-4 py-3 text-sm whitespace-pre-line";
+  a.textContent = answerText;
+  box.appendChild(a);
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderCompare() {
+  const cols = scholarships.filter(s => compareIds.includes(s.id));
+  if (!cols.length) { document.getElementById("compare-container").innerHTML = "<p class='p-4'>Select scholarships from the Browse tab to compare.</p>"; return; }
+  const rows = [
+    ["Provider", s => s.provider],
+    ["Category Type", s => s.scheme_type],
+    ["Benefits", s => s.amount],
+    ["Eligibility", s => s.eligibility],
+    ["Income Limit", s => s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"],
+    ["Min Marks", s => s.min_marks ? s.min_marks + "%" : "Verify on Portal"],
+    ["Deadline", s => s.deadline],
+    ["Official Source", s => `<a href="${esc(s.source_url)}" target="_blank" rel="noopener" class="text-purple-700 underline">Official Link ↗</a>`]
+  ];
+  document.getElementById("compare-container").innerHTML = `
+    <table class="w-full text-left">
+      <thead class="bg-purple-50"><tr><th class="p-3">Criteria</th>${cols.map(c => `<th class="p-3">${esc(c.name)}</th>`).join("")}</tr></thead>
+      <tbody class="divide-y divide-purple-100">${rows.map(([label, fn]) =>
+        `<tr><td class="p-3 font-semibold">${label}</td>${cols.map(c => `<td class="p-3">${label === "Official Source" ? fn(c) : esc(fn(c))}</td>`).join("")}</tr>`
+      ).join("")}</tbody>
+    </table>`;
+}
+
+const DOC_CATEGORIES = [
+  { key: "aadhaar", label: "Aadhaar / ID / OTR / PAN", keywords: ["aadhaar","aadhar","otr","kyc","pan","identity","samagra","jan aadhaar","ppp"] },
+  { key: "income", label: "Income Certificate / Proof", keywords: ["income","ews","financial","rice card"] },
+  { key: "caste", label: "Caste / Community / RD Certificate", keywords: ["caste","community","minority","ews","non-creamy","rd ","rd caste"] },
+  { key: "marksheet", label: "Marksheets / Rank / Scorecards", keywords: ["marksheet","grade","transcript","rank","score","gate","gpat","net","jee","neet","cet","aptitude"] },
+  { key: "bank", label: "Bank Passbook / Account Details", keywords: ["bank","passbook","mandate","ifsc","npci"] },
+  { key: "admission", label: "Bonafide / Admission / Fee Receipt", keywords: ["bonafide","admission","fee","receipt","allotment","endorsement","enrollment","id card","principal","hostel"] },
+  { key: "domicile", label: "Domicile / Nativity / Residence Proof", keywords: ["domicile","nativity","residence","prc"] },
+  { key: "disability", label: "Disability / UDID Certificate", keywords: ["disability","udid"] }
+];
+
+function renderDocSetup() {
+  renderDocSchemeList();
+  document.getElementById("doc-owned").innerHTML = DOC_CATEGORIES.map(d => `
+    <label class="flex items-center gap-2 text-xs p-2 rounded-lg border border-purple-100 hover:bg-purple-50 cursor-pointer">
+      <input type="checkbox" class="doc-own rounded text-purple-700" value="${d.key}" ${docOwnedKeys.includes(d.key) ? "checked" : ""} onchange="onDocOwnedChange()" />
+      <span>${esc(d.label)}</span>
+    </label>`).join("");
+  analyzeDocs();
+}
+
+function renderDocSchemeList() {
+  const q = (document.getElementById("doc-scheme-search")?.value || "").trim().toLowerCase();
+  const list = scholarships.filter(s => !q || (s.name + " " + s.provider + " " + s.state).toLowerCase().includes(q));
+  document.getElementById("doc-schemes").innerHTML = list.map(s => `
+    <label class="flex items-start gap-2 text-xs py-1 cursor-pointer">
+      <input type="checkbox" class="doc-sch mt-0.5 rounded text-purple-700" value="${s.id}" ${docSelectedIds.includes(s.id) ? "checked" : ""} onchange="onDocSchemeChange(${s.id}, this.checked)" />
+      <span>${esc(s.name)} <span class="text-gray-400">(${esc(s.state)})</span></span>
+    </label>`).join("") || `<p class="text-xs text-gray-500">No schemes match your search.</p>`;
+  document.getElementById("doc-selected-cnt").textContent = docSelectedIds.length;
+}
+
+function onDocSchemeChange(id, checked) {
+  docSelectedIds = checked ? [...new Set([...docSelectedIds, id])] : docSelectedIds.filter(x => x !== id);
+  document.getElementById("doc-selected-cnt").textContent = docSelectedIds.length;
+  persist();
+  analyzeDocs();
+}
+
+function onDocOwnedChange() {
+  docOwnedKeys = [...document.querySelectorAll(".doc-own:checked")].map(x => x.value);
+  persist();
+  analyzeDocs();
+}
+
+function docQuickSelect(mode) {
+  if (mode === "saved") docSelectedIds = savedIds.length ? [...savedIds] : [1, 13, 87];
+  if (mode === "clear") docSelectedIds = [];
+  persist();
+  renderDocSchemeList();
+  analyzeDocs();
+}
+
+function docToggleAllOwned() {
+  const boxes = [...document.querySelectorAll(".doc-own")];
+  const allChecked = boxes.every(b => b.checked);
+  boxes.forEach(b => b.checked = !allChecked);
+  onDocOwnedChange();
+}
+
+function ephemeralFileCheck(inp) {
+  if (inp.files[0]) {
+    document.getElementById("ephemeral-msg").textContent = `Checked '${inp.files[0].name}' locally in browser memory. Nothing uploaded or stored.`;
+    inp.value = "";
+  }
+}
+
+function isDocSatisfied(docText, ownedSet) {
+  const low = docText.toLowerCase();
+  const matchedCats = DOC_CATEGORIES.filter(cat => cat.keywords.some(kw => low.includes(kw)));
+  if (matchedCats.length > 0) {
+    if (low.includes("&") || low.includes(" and ")) {
+      return matchedCats.every(cat => ownedSet.has(cat.key));
+    }
+    return matchedCats.some(cat => ownedSet.has(cat.key));
+  }
+  return false;
+}
+
+function analyzeDocs() {
+  const ownedSet = new Set(docOwnedKeys);
+  const chosenSchemes = scholarships.filter(s => docSelectedIds.includes(s.id));
+  if (!chosenSchemes.length) {
+    document.getElementById("doc-results").innerHTML = `<div class="md:col-span-2 lav-card rounded-2xl p-6 text-sm text-gray-500">Select at least one target scholarship above to see required, available, and missing documents.</div>`;
+    return;
+  }
+
+  const req = {};
+  chosenSchemes.forEach(s => {
+    s.documents.split(",").map(x => x.trim()).filter(Boolean).forEach(doc => {
+      const k = doc.toLowerCase();
+      if (!req[k]) req[k] = { name: doc, schemes: [] };
+      if (!req[k].schemes.includes(s.name)) req[k].schemes.push(s.name);
+    });
+  });
+
+  const missing = [], ready = [];
+  Object.values(req).forEach(item => {
+    if (isDocSatisfied(item.name, ownedSet)) ready.push(item);
+    else missing.push(item);
+  });
+
+  document.getElementById("doc-results").innerHTML = `
+    <div class="lav-card rounded-2xl p-5">
+      <h3 class="font-bold text-red-800 mb-3">Missing / Pending Documents (${missing.length})</h3>
+      ${missing.map(m => `<div class="p-3 bg-red-50 border border-red-100 rounded-xl text-xs mb-2"><strong class="text-gray-900">${esc(m.name)}</strong><div class="text-gray-600 mt-0.5">Required for: ${esc(m.schemes.join(", "))}</div></div>`).join("") || "<p class='text-xs text-emerald-700 font-semibold'>All required documents for selected schemes are available!</p>"}
+    </div>
+    <div class="lav-card rounded-2xl p-5">
+      <h3 class="font-bold text-emerald-800 mb-3">Available / Ready Documents (${ready.length})</h3>
+      ${ready.map(r => `<div class="p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-xs mb-2"><strong class="text-gray-900">${esc(r.name)}</strong><div class="text-gray-600 mt-0.5">Used by: ${esc(r.schemes.join(", "))}</div></div>`).join("") || "<p class='text-xs text-gray-500'>Tick the documents you already have in Step 2 above.</p>"}
+    </div>`;
+}
+
+function saveStudentProfile() { renderDashboard(); }
+function renderDashboard() {
+  const prof = {
+    state: document.getElementById("p-state").value,
+    level: document.getElementById("p-level").value,
+    course: document.getElementById("p-course").value,
+    marks: Number(document.getElementById("p-marks").value) || null,
+    income: Number(document.getElementById("p-income").value) || null,
+    cat: document.getElementById("p-cat").value,
+    gender: "Prefer not to say", pwd: false
+  };
+  const recs = evaluateProfile(prof).eligible.slice(0, 6);
+  document.getElementById("dash-recs").innerHTML = recs.map(r => `
+    <div class="p-4 rounded-xl bg-purple-50 border border-purple-100">
+      <div class="text-xs font-bold text-purple-700">${esc(r.s.scheme_type)} • Potentially Eligible</div>
+      <div class="font-bold text-sm mt-1">${esc(r.s.name)}</div>
+      <button onclick="openDetail(${r.s.id})" class="text-xs text-purple-700 underline mt-2">View Details</button>
+    </div>`).join("") || "<p class='text-xs text-gray-500'>Update profile details to see matches.</p>";
+  document.getElementById("dash-saved").innerHTML = savedIds.map(id => {
+    const s = scholarships.find(x => x.id === id);
+    return s ? `<div><button class="text-purple-700 underline text-left" onclick="openDetail(${s.id})">${esc(s.name)}</button></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>None saved yet.</p>";
+  document.getElementById("dash-tracked").innerHTML = Object.entries(tracked).map(([id, st]) => {
+    const s = scholarships.find(x => x.id === Number(id));
+    return s ? `<div class="flex justify-between"><span>${esc(s.name)}</span><span class="px-2 py-0.5 bg-purple-100 rounded text-xs">${esc(st)}</span></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>No tracked applications yet.</p>";
+  document.getElementById("dash-recent").innerHTML = recentIds.map(id => {
+    const s = scholarships.find(x => x.id === id);
+    return s ? `<div><button class="text-purple-700 underline text-left" onclick="openDetail(${s.id})">${esc(s.name)}</button></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>Nothing viewed yet.</p>";
+}
+
+function renderAdmin() {
+  document.getElementById("admin-table").innerHTML = scholarships.map(s => `
+    <tr>
+      <td class="p-3 font-mono">${esc(s.code)}</td>
+      <td class="p-3 font-semibold">${esc(s.name)}</td>
+      <td class="p-3">${esc(s.status)}</td>
+      <td class="p-3">${esc(s.verified_date)}</td>
+      <td class="p-3 flex gap-2">
+        <button onclick="adminVerify(${s.id})" class="text-emerald-700 underline">Verify</button>
+        <button onclick="adminExpire(${s.id})" class="text-amber-700 underline">Expire</button>
+        <button onclick="adminDelete(${s.id})" class="text-red-700 underline">Delete</button>
+      </td>
+    </tr>`).join("");
+}
+function adminAdd() {
+  const name = document.getElementById("a-name").value.trim();
+  const provider = document.getElementById("a-provider").value.trim();
+  const state = document.getElementById("a-state").value.trim() || "All India";
+  const url = document.getElementById("a-url").value.trim();
+  const amount = document.getElementById("a-amount").value.trim() || "Verify on portal";
+  if (!name || !provider || !url) return alert("Enter name, provider, and official URL.");
+  scholarships.unshift({
+    id: Date.now(), code: "ADM-" + Math.floor(Math.random()*900+100), name, provider, scheme_type: "Central Govt",
+    description: "Added via Admin Verification Dashboard.", eligibility: "Verify official source.",
+    documents: "Aadhaar, Income Certificate, Marksheet", process: "Apply via official portal.",
+    level: "Undergraduate, Postgraduate", course: "All", state, category: "All",
+    income_limit: null, min_marks: null, gender: "All", pwd_only: false,
+    amount, status: "Check Portal", deadline: "Verify on official source",
+    apply_url: url, source_url: url, verified_date: TODAY, featured: true
+  });
+  persist(); renderAdmin();
+}
+function adminVerify(id) { const s = scholarships.find(x => x.id === id); if (s) { s.verified_date = TODAY; persist(); renderAdmin(); } }
+function adminExpire(id) { const s = scholarships.find(x => x.id === id); if (s) { s.status = "Expired"; persist(); renderAdmin(); } }
+function adminDelete(id) { scholarships = scholarships.filter(x => x.id !== id); persist(); renderAdmin(); }
+function exportCSV() {
+  const header = "code,name,provider,scheme_type,state,status,source_url\n";
+  const rows = scholarships.map(s => `"${s.code}","${s.name.replace(/"/g,'""')}","${s.provider.replace(/"/g,'""')}","${s.scheme_type}","${s.state}","${s.status}","${s.source_url}"`).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([header + rows], { type: "text/csv" }));
+  a.download = "scholarmate_132_verified_database.csv";
+  a.click();
+}
+
+renderHome();
+</script>
+</body>
+</html>
+```
